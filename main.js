@@ -58,7 +58,7 @@ const GAME_DIR = path.join(app.getPath('appData'), '.odalpaper');
 const REQUIRED_MODS = [
   // 2.2.x = builds Fabric (les 2.1.0/1.0.0 etaient les builds NeoForge, conserves dans paper/mods-neoforge).
   // 3.4.10 (17/11 soir, + tuiles verrouillees et fleche du tutoriel) : Menu d'Odal sans cadres, 9 icones, police Norse (bitmap), piece d'or (/menu, touche N, 8 icones) en plus de la boite de dialogue.
-  { name: 'islandfactionsgui-3.4.10.jar', sha256: '8ac691708ac1d9c37632e6f2aaae582abb5f71c5d6a345feeae7fdcb0a89490d' },
+  { name: 'islandfactionsgui-3.4.11.jar', sha256: 'd82e577b2f65cfcdf41aacdab68b2917f4864853ae50f625f4a444ce369ec374' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   { name: 'odalcompanion-2.13.4.jar', sha256: '2a6e41d336c7ec60a027e036ef17c6d271376f8813b2ff2feb2c86c313c281d9' },
