@@ -60,7 +60,7 @@ const REQUIRED_MODS = [
   // 2.2.x = builds Fabric (les 2.1.0/1.0.0 etaient les builds NeoForge, conserves dans paper/mods-neoforge).
   // 3.4.10 (17/11 soir, + tuiles verrouillees et fleche du tutoriel) : Menu d'Odal sans cadres, 9 icones, police Norse (bitmap), piece d'or (/menu, touche N, 8 icones) en plus de la boite de dialogue.
   // 3.4.15 (21/11) : camera 3e personne a bord du drakkar, commandee par le plugin (id 19).
-  { name: 'islandfactionsgui-3.4.19.jar', sha256: '44bf4621098be93ee08a07a99f4e8bd1b9f03c8c040ea661dd844b67574de84f' },
+  { name: 'islandfactionsgui-3.4.20.jar', sha256: '0216a33ec7e1e487b9a1e80c137774280a39a30d1e02cbea65bf7dc086ce6593' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   { name: 'odalcompanion-2.13.4.jar', sha256: '2a6e41d336c7ec60a027e036ef17c6d271376f8813b2ff2feb2c86c313c281d9' },
