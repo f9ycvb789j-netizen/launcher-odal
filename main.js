@@ -8,6 +8,7 @@ const { getPlatformMods } = require('./mod-platform');
 const { ensureDistantHorizonsDefault, disableDistantHorizonsAutoUpdate } = require('./distant-horizons-config');
 const { ensureShoulderSurfingDefault } = require('./shoulder-surfing-config');
 const { ensureCustomSkinLoaderConfig } = require('./custom-skin-loader-config');
+const { ensureModernFixConfig } = require('./modernfix-config');
 const { ensureBundledResourcePacks, ensureBundledEmotes } = require('./resource-packs');
 
 // Sur Windows : remplacer java.exe par javaw.exe (sans fenêtre console)
@@ -493,6 +494,8 @@ ipcMain.handle('launch', async (event) => {
   disableDistantHorizonsAutoUpdate(GAME_DIR);
   ensureShoulderSurfingDefault(GAME_DIR);
   ensureCustomSkinLoaderConfig(GAME_DIR);
+  // ModernFix : modeles compiles a la demande (pack du serveur charge en quelques secondes).
+  ensureModernFixConfig(GAME_DIR);
   ensureBundledResourcePacks(GAME_DIR, path.join(__dirname, 'resourcepacks-pack'));
   // Emotes Emotecraft (pack Izzy converti) : plugin Emotecraft cote serveur, mod cote client.
   ensureBundledEmotes(GAME_DIR, path.join(__dirname, 'emotes-pack'));
