@@ -72,4 +72,35 @@ function ensureBundledEmotes(gameDir, packDir) {
   return copied;
 }
 
-module.exports = { ensureBundledResourcePacks, ensureBundledEmotes };
+/**
+ * Active un pack dans options.txt s'il n'y est pas encore. `beforeIds` : identifiants
+ * (`file/x.zip`) sous lesquels il doit rester — on l'insere juste avant le premier d'entre
+ * eux present dans la liste, sinon en fin de liste (la fin est la plus prioritaire).
+ * Sert au pack d'Odal (server-pack.js) : au-dessus de vanilla et des mods, sous les packs
+ * d'animations livres avec le launcher, exactement la place qu'avait le pack du serveur.
+ */
+function ensurePackInOptions(gameDir, id, beforeIds = []) {
+  const optionsFile = path.join(gameDir, 'options.txt');
+  let lines = fs.existsSync(optionsFile) ? fs.readFileSync(optionsFile, 'utf8').split(/\r?\n/) : [];
+  if (!lines.some((l) => l.startsWith('version:'))) {
+    lines.unshift('version:' + OPTIONS_VERSION);
+  }
+  const index = lines.findIndex((l) => l.startsWith('resourcePacks:'));
+  let current = [];
+  if (index >= 0) {
+    try { current = JSON.parse(lines[index].slice('resourcePacks:'.length)); } catch (e) { current = []; }
+  }
+  if (current.includes(id)) return false;
+  let pos = current.length;
+  for (const b of beforeIds) {
+    const i = current.indexOf(b);
+    if (i >= 0 && i < pos) pos = i;
+  }
+  const next = [...current.slice(0, pos), id, ...current.slice(pos)];
+  const line = 'resourcePacks:' + JSON.stringify(next);
+  if (index >= 0) lines[index] = line; else lines.push(line);
+  fs.writeFileSync(optionsFile, lines.filter((l, i, a) => l !== '' || i < a.length - 1).join('\n'), 'utf8');
+  return true;
+}
+
+module.exports = { ensureBundledResourcePacks, ensureBundledEmotes, ensurePackInOptions };

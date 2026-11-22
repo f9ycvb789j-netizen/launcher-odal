@@ -9,6 +9,7 @@ const { ensureDistantHorizonsDefault, disableDistantHorizonsAutoUpdate } = requi
 const { ensureShoulderSurfingDefault } = require('./shoulder-surfing-config');
 const { ensureCustomSkinLoaderConfig } = require('./custom-skin-loader-config');
 const { ensureBundledResourcePacks, ensureBundledEmotes } = require('./resource-packs');
+const { ensureServerPack } = require('./server-pack');
 
 // Sur Windows : remplacer java.exe par javaw.exe (sans fenêtre console)
 const cp = require('child_process');
@@ -494,6 +495,22 @@ ipcMain.handle('launch', async (event) => {
   ensureShoulderSurfingDefault(GAME_DIR);
   ensureCustomSkinLoaderConfig(GAME_DIR);
   ensureBundledResourcePacks(GAME_DIR, path.join(__dirname, 'resourcepacks-pack'));
+  // Le pack de ressources d'Odal, livre par le launcher et non plus impose par le serveur :
+  // charge au demarrage du jeu, la connexion ne reconstruit plus les atlas (30 s gagnees).
+  send(event, 'status', 'Vérification du pack de ressources...');
+  {
+    const packDir = path.join(__dirname, 'resourcepacks-pack');
+    const bundledIds = fs.existsSync(packDir)
+      ? fs.readdirSync(packDir).filter((f) => f.toLowerCase().endsWith('.zip')).map((f) => `file/${f}`)
+      : [];
+    await ensureServerPack(GAME_DIR, {
+      httpsGet,
+      download,
+      status: (texte) => send(event, 'status', texte),
+      log: (texte) => logToFile('pack', texte),
+      bundledPackIds: bundledIds
+    });
+  }
   // Emotes Emotecraft (pack Izzy converti) : plugin Emotecraft cote serveur, mod cote client.
   ensureBundledEmotes(GAME_DIR, path.join(__dirname, 'emotes-pack'));
 
