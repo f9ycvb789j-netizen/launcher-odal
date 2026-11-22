@@ -31,7 +31,6 @@
       "mods-pack-mac/**",
       "node_modules/**",
       "resource-packs.js",
-      "server-pack.js",
       "resourcepacks-pack/**",
       "emotes-pack/**"
     ],
