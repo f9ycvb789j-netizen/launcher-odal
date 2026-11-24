@@ -37,8 +37,8 @@ const { status: mcStatus } = require('minecraft-server-util');
 // Copie independante du launcher Forge 1.20.1 (launcher-odal-propre), qui reste intouche.
 // Fabric plutot que NeoForge : c'est le seul loader ou Distant Horizons accepte Iris
 // (shaders + horizon lointain ensemble), et ou Bobby/Litematica existent en 1.21.11.
-const SERVER_IP = '7022.mystrator.com';
-const SERVER_PORT = 27424;
+const SERVER_IP = '91.197.6.152';
+const SERVER_PORT = 23898;
 const SERVER_LABEL = 'Odal Paper';
 const MINECRAFT_VERSION = '1.21.11';
 const FABRIC_LOADER_VERSION = '0.19.5';
