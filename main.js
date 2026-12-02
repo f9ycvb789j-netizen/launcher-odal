@@ -60,11 +60,11 @@ const REQUIRED_MODS = [
   // 3.4.10 (17/11 soir, + tuiles verrouillees et fleche du tutoriel) : Menu d'Odal sans cadres, 9 icones, police Norse (bitmap), piece d'or (/menu, touche N, 8 icones) en plus de la boite de dialogue.
   // 3.4.15 (21/11) : camera 3e personne a bord du drakkar, commandee par le plugin (id 19).
   // 3.4.25 (02/12) : tuile Carte du /menu (ouvre l'ecran d'OdalCarte), icone « vivante » (halo, souffle, etincelles), icone du marteau pour le Marche des iles.
-  // 3.4.28 : bouton Menu d'Odal dans toutes les interfaces, le menu Echap et l'inventaire.
-  { name: 'islandfactionsgui-3.4.28.jar', sha256: '07900de410a3fa4b3a1995489962fb4e0a6eb95d7a3aea5e70ebfe5a73703461' },
+  // 3.4.29 : Echap ouvre le Menu d'Odal (tuiles Reglages / Quitter), bouton Menu d'Odal partout.
+  { name: 'islandfactionsgui-3.4.29.jar', sha256: '816b08fcab3522cdc433638f005972c9aef57e2dab87187fec706c06e2870e4e' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
-  { name: 'odalcompanion-2.13.5.jar', sha256: '8c4d7acdd25e568b4d3366fc7b0b78565479450ebd1d2693c157543654ac3e8e' },
+  { name: 'odalcompanion-2.13.6.jar', sha256: '1c93e018b907b96eb18276e001152b567106344c2d650ab69c79e326f3da9629' },
   // Carte d'Odal : la Dynmap en jeu, minimap, reperes et claims a la souris. Remplace Xaero ;
   // epinglee comme les autres mods maison, le plugin IslandFactions parle son protocole.
   { name: 'odalcarte-2.7.12.jar', sha256: '8714ac58d6786e386fabc9b1b747173d14fb2ff75566c0537c529067949f4753' },
