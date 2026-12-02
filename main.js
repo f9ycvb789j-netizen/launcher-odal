@@ -60,8 +60,8 @@ const REQUIRED_MODS = [
   // 3.4.10 (17/11 soir, + tuiles verrouillees et fleche du tutoriel) : Menu d'Odal sans cadres, 9 icones, police Norse (bitmap), piece d'or (/menu, touche N, 8 icones) en plus de la boite de dialogue.
   // 3.4.15 (21/11) : camera 3e personne a bord du drakkar, commandee par le plugin (id 19).
   // 3.4.25 (02/12) : tuile Carte du /menu (ouvre l'ecran d'OdalCarte), icone « vivante » (halo, souffle, etincelles), icone du marteau pour le Marche des iles.
-  // 3.4.29 : Echap ouvre le Menu d'Odal (tuiles Reglages / Quitter), bouton Menu d'Odal partout.
-  { name: 'islandfactionsgui-3.4.29.jar', sha256: '816b08fcab3522cdc433638f005972c9aef57e2dab87187fec706c06e2870e4e' },
+  // 3.4.30 : Echap ouvre le Menu d'Odal ; Reglages / Quitter en petit dans le coin, grille inchangee.
+  { name: 'islandfactionsgui-3.4.30.jar', sha256: 'ff069b0f0aac9ed794b0706ed9708b59646eebe742ae27523ff21a9b219d32c4' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   { name: 'odalcompanion-2.13.6.jar', sha256: '1c93e018b907b96eb18276e001152b567106344c2d650ab69c79e326f3da9629' },
