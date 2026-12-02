@@ -64,7 +64,8 @@ const REQUIRED_MODS = [
   { name: 'islandfactionsgui-3.4.30.jar', sha256: 'ff069b0f0aac9ed794b0706ed9708b59646eebe742ae27523ff21a9b219d32c4' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
-  { name: 'odalcompanion-2.13.6.jar', sha256: '1c93e018b907b96eb18276e001152b567106344c2d650ab69c79e326f3da9629' },
+  // 2.13.7 (02/12) : habillage « Boutique d'Odal » (panneau translucide, Norse, or), retour possible : sauvegardes/avant-restyle-20261202.
+  { name: 'odalcompanion-2.13.7.jar', sha256: '72bdb8cb941b2f2778acac93df71181d50bff5e8944840f1791be6bb9a8ed6fd' },
   // Carte d'Odal : la Dynmap en jeu, minimap, reperes et claims a la souris. Remplace Xaero ;
   // epinglee comme les autres mods maison, le plugin IslandFactions parle son protocole.
   { name: 'odalcarte-2.7.12.jar', sha256: '8714ac58d6786e386fabc9b1b747173d14fb2ff75566c0537c529067949f4753' },
