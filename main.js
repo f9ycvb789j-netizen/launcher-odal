@@ -61,7 +61,8 @@ const REQUIRED_MODS = [
   // 3.4.15 (21/11) : camera 3e personne a bord du drakkar, commandee par le plugin (id 19).
   // 3.4.25 (02/12) : tuile Carte du /menu (ouvre l'ecran d'OdalCarte), icone « vivante » (halo, souffle, etincelles), icone du marteau pour le Marche des iles.
   // 3.4.32 : tuiles du menu des boutiques avec item_model (icones Mythic / Nexo empruntees a un article).
-  { name: 'islandfactionsgui-3.4.32.jar', sha256: '1ffb5a334fe9363ec8ffad4c89ed82555b66b5a698e0c964c236ac663086c355' },
+  // 3.4.33 (05/12) : HUD d'assaut (bandeau, coeur, boussole, equipes, toasts, titres ; paquet 20) a la place du scoreboard et de la barre de boss.
+  { name: 'islandfactionsgui-3.4.33.jar', sha256: '0120eb8cda06b8c68242d7cea44492dcc6486f7c4ecfe7d4c7ccddf30886eb27' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   // 2.13.17 (03/12) : refonte de l'interface Compagnon (bandeau, onglets horizontaux a icones du jeu, grandes cartes), retour : sauvegardes/avant-restyle-20261202.
