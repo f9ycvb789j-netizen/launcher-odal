@@ -64,7 +64,8 @@ const REQUIRED_MODS = [
   // 3.4.33 (05/12) : HUD d'assaut (bandeau, coeur, boussole, equipes, toasts, titres ; paquet 20) a la place du scoreboard et de la barre de boss.
   // 3.4.34 (06/12) : HUD d'assaut compact en haut a droite ; titres Norse pour les entrees de territoire et la conquete (paquet 20, champ grand).
   // 3.4.35 (06/12) : le titre central accepte un sous-titre sur plusieurs lignes (regles de la zone Odal).
-  { name: 'islandfactionsgui-3.4.35.jar', sha256: 'd3747fce0b039156414361164090f834c58900eea5cea30e41acc02a6ddf9f1e' },
+  // 3.4.36 (06/12) : onglet Achat/vente : iles du domaine x sur 4 et ce que demande la suivante (niveau d'ile, membres).
+  { name: 'islandfactionsgui-3.4.36.jar', sha256: 'd633f8c90af80cd86bda188337511d1e86de75a370c99baf977c826d58288357' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   // 2.13.17 (03/12) : refonte de l'interface Compagnon (bandeau, onglets horizontaux a icones du jeu, grandes cartes), retour : sauvegardes/avant-restyle-20261202.
