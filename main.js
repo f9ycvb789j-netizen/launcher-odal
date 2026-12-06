@@ -63,7 +63,8 @@ const REQUIRED_MODS = [
   // 3.4.32 : tuiles du menu des boutiques avec item_model (icones Mythic / Nexo empruntees a un article).
   // 3.4.33 (05/12) : HUD d'assaut (bandeau, coeur, boussole, equipes, toasts, titres ; paquet 20) a la place du scoreboard et de la barre de boss.
   // 3.4.34 (06/12) : HUD d'assaut compact en haut a droite ; titres Norse pour les entrees de territoire et la conquete (paquet 20, champ grand).
-  { name: 'islandfactionsgui-3.4.34.jar', sha256: 'e422721622e5ac64f1aa82fcffbbeea1abc980b8c0c41cfd03f5863206604d47' },
+  // 3.4.35 (06/12) : le titre central accepte un sous-titre sur plusieurs lignes (regles de la zone Odal).
+  { name: 'islandfactionsgui-3.4.35.jar', sha256: 'd3747fce0b039156414361164090f834c58900eea5cea30e41acc02a6ddf9f1e' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   // 2.13.17 (03/12) : refonte de l'interface Compagnon (bandeau, onglets horizontaux a icones du jeu, grandes cartes), retour : sauvegardes/avant-restyle-20261202.
@@ -71,7 +72,8 @@ const REQUIRED_MODS = [
   // Carte d'Odal : la Dynmap en jeu, minimap, reperes et claims a la souris. Remplace Xaero ;
   // epinglee comme les autres mods maison, le plugin IslandFactions parle son protocole.
   // 2.7.13 (06/12) : la zone Odal ou l'on se tient sous les coordonnees de la minimap.
-  { name: 'odalcarte-2.7.13.jar', sha256: '91fdb355b3dd4e3be6a60946209ea7f084b49c69e99a5e2d9b8b44858e886ab2' },
+  // 2.7.14 (06/12) : les textes sous la minimap sont coupes a la largeur de la carte, nom de zone sans parenthese.
+  { name: 'odalcarte-2.7.14.jar', sha256: '4a19f2333316abb7e9466afe59dfa102476fee8071de59aec1ff10d3ad80f343' },
 ];
 const LAUNCHER_LOG_DIR = path.join(GAME_DIR, 'logs');
 const LAUNCHER_LOG_FILE = path.join(LAUNCHER_LOG_DIR, 'odal-launcher.log');
