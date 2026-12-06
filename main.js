@@ -70,7 +70,8 @@ const REQUIRED_MODS = [
   { name: 'odalcompanion-2.13.17.jar', sha256: '6a7f082b1cea1433d427472370fbd60da66af6576e3032da789ce9b0184758a0' },
   // Carte d'Odal : la Dynmap en jeu, minimap, reperes et claims a la souris. Remplace Xaero ;
   // epinglee comme les autres mods maison, le plugin IslandFactions parle son protocole.
-  { name: 'odalcarte-2.7.12.jar', sha256: '8714ac58d6786e386fabc9b1b747173d14fb2ff75566c0537c529067949f4753' },
+  // 2.7.13 (06/12) : la zone Odal ou l'on se tient sous les coordonnees de la minimap.
+  { name: 'odalcarte-2.7.13.jar', sha256: '91fdb355b3dd4e3be6a60946209ea7f084b49c69e99a5e2d9b8b44858e886ab2' },
 ];
 const LAUNCHER_LOG_DIR = path.join(GAME_DIR, 'logs');
 const LAUNCHER_LOG_FILE = path.join(LAUNCHER_LOG_DIR, 'odal-launcher.log');
