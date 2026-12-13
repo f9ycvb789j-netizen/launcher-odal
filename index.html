@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <title>Launcher Odal</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&family=Lato:wght@300;400&display=swap');
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
     .hidden { display: none !important; }
 
@@ -30,8 +29,6 @@
       background-size: cover;
       background-position: center;
     }
-
-    /* Lueur centrale dorée */
     #glow {
       position: absolute;
       left: 50%; top: 55%;
@@ -40,8 +37,6 @@
       background: radial-gradient(ellipse, rgba(180, 130, 30, 0.08) 0%, transparent 70%);
       pointer-events: none;
     }
-
-    /* Lignes décoratives horizontales */
     #lines-top, #lines-bottom {
       position: absolute;
       left: 0; right: 0;
@@ -50,8 +45,6 @@
     }
     #lines-top { top: 36px; }
     #lines-bottom { bottom: 36px; }
-
-    /* Coin décoratif */
     .corner {
       position: absolute;
       width: 40px; height: 40px;
@@ -62,19 +55,6 @@
     .corner.tr { top: 44px; right: 14px; border-width: 1px 1px 0 0; }
     .corner.bl { bottom: 44px; left: 14px; border-width: 0 0 1px 1px; }
     .corner.br { bottom: 44px; right: 14px; border-width: 0 1px 1px 0; }
-
-    /* Étoiles / particules */
-    #stars { position: absolute; inset: 0; pointer-events: none; }
-    .star {
-      position: absolute;
-      background: #c9a227;
-      border-radius: 50%;
-      animation: twinkle ease-in-out infinite;
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.1; }
-      50% { opacity: 0.7; }
-    }
 
     /* Barre de titre */
     #titlebar {
@@ -103,65 +83,111 @@
     }
     .win-btn:hover { color: #c9a227; background: rgba(201,162,39,0.08); }
     #btn-close:hover { color: #e05a5a; background: rgba(224,90,90,0.1); }
-    /* Ligne bouton rejoindre + parametres */
-    #join-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 6px;
-    }
-    #join-row #btn-join { margin-top: 0; }
-    #join-spacer { width: 46px; flex-shrink: 0; }
-
-    /* Bouton parametres, bien visible */
-    #btn-settings {
-      -webkit-app-region: no-drag;
-      flex-shrink: 0;
-      width: 46px;
-      height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(201,162,39,0.08);
-      border: 1px solid rgba(201,162,39,0.4);
-      border-radius: 8px;
-      color: rgba(201,162,39,0.75);
-      cursor: pointer;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
-      transition: all 0.2s;
-    }
-    #btn-settings:hover {
-      color: #c9a227;
-      background: rgba(201,162,39,0.18);
-      border-color: #c9a227;
-      transform: translateY(-1px);
-    }
     .win-btns { display: flex; gap: 2px; -webkit-app-region: no-drag; }
+
+    /* Boutons génériques */
+    .btn-secondary {
+      background: rgba(201,162,39,0.1);
+      border: 1px solid rgba(201,162,39,0.35);
+      color: #c9a227;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(201,162,39,0.2); border-color: rgba(201,162,39,0.6); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: wait; }
+    .btn-secondary.danger { color: #e07a7a; border-color: rgba(224,90,90,0.35); background: rgba(224,90,90,0.08); }
+    .btn-secondary.danger:hover { background: rgba(224,90,90,0.16); }
+    .btn-secondary.small { font-size: 11px; padding: 7px 12px; letter-spacing: 1px; }
+    .link-btn {
+      background: none; border: none; cursor: pointer; padding: 0;
+      color: rgba(201,162,39,0.7); font-family: 'Cinzel', serif;
+      font-size: 13px; letter-spacing: 1px; text-decoration: underline;
+    }
+    .link-btn:hover { color: #c9a227; }
 
     /* Contenu */
     #content {
       position: absolute;
-      inset: 36px 0 0 0;
+      inset: 36px 0 36px 0;
       display: flex;
       flex-direction: row;
     }
 
-    /* Colonne actualites */
-    #news-panel {
-      width: 350px;
+    /* Colonne gauche : serveur + actualités */
+    #side-panel {
+      width: clamp(300px, 26vw, 350px);
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      padding: 26px 22px;
+      padding: 22px 20px 16px;
       border-right: 1px solid rgba(201,162,39,0.15);
+      min-height: 0;
     }
+    .side-title {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: rgba(201,162,39,0.55);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #online-box {
+      background: rgba(201,162,39,0.04);
+      border: 1px solid rgba(201,162,39,0.15);
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    #online-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: rgba(232,213,176,0.8);
+    }
+    #online-dot { width: 8px; height: 8px; border-radius: 50%; background: #666; flex-shrink: 0; }
+    #online-dot.online { background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.7); }
+    #online-dot.offline { background: #e05a5a; box-shadow: 0 0 8px rgba(224,90,90,0.6); }
+    #online-players {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    #online-players:empty { display: none; }
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px 3px 3px;
+      border: 1px solid rgba(201,162,39,0.2);
+      border-radius: 999px;
+      background: rgba(201,162,39,0.06);
+      font-size: 13px;
+      color: rgba(232,213,176,0.85);
+    }
+    .player-chip img { width: 18px; height: 18px; image-rendering: pixelated; border-radius: 50%; }
+    .player-chip.more { padding: 3px 9px; color: rgba(201,162,39,0.7); }
+    #online-empty { margin-top: 8px; font-size: 13px; color: rgba(232,213,176,0.45); font-weight: 300; }
+
     #news-list {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       padding-right: 6px;
     }
     #news-list::-webkit-scrollbar { width: 5px; }
@@ -171,92 +197,63 @@
       background: rgba(201,162,39,0.04);
       border: 1px solid rgba(201,162,39,0.15);
       border-radius: 5px;
-      padding: 14px 16px;
-      transition: border-color 0.2s;
+      padding: 12px 14px;
+      transition: border-color 0.2s, background 0.2s;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      width: 100%;
     }
-    .news-card:hover { border-color: rgba(201,162,39,0.35); }
+    .news-card:hover, .news-card:focus-visible { border-color: rgba(201,162,39,0.45); background: rgba(201,162,39,0.08); outline: none; }
     .news-date {
       font-family: 'Cinzel', serif;
-      font-size: 13px;
+      font-size: 11px;
       letter-spacing: 1.5px;
       color: rgba(201,162,39,0.5);
       text-transform: uppercase;
     }
-    .news-title {
-      font-size: 20px;
-      color: #e8d5b0;
-      margin: 8px 0 6px;
-      font-weight: 600;
-    }
+    .news-title { font-size: 16px; color: #e8d5b0; margin: 5px 0 4px; font-weight: 600; line-height: 1.3; }
     .news-excerpt {
-      font-size: 17px;
+      font-size: 14px;
       color: rgba(232,213,176,0.6);
-      line-height: 1.5;
+      line-height: 1.45;
       font-weight: 300;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .news-empty {
       font-size: 13px;
-      color: rgba(201,162,39,0.3);
+      color: rgba(201,162,39,0.35);
       text-align: center;
-      margin-top: 30px;
+      margin-top: 24px;
       font-family: 'Cinzel', serif;
       letter-spacing: 1px;
     }
 
-
-    /* Zone principale (jeu) */
+    /* Zone principale */
     #main-panel {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       position: relative;
+      min-width: 0;
     }
-
-    /* Statut serveur */
-    #server-status {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      color: rgba(232,213,176,0.6);
-      text-transform: uppercase;
-      margin-top: -6px;
-    }
-    #server-status-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #666;
-      flex-shrink: 0;
-    }
-    #server-status-dot.online { background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.7); }
-    #server-status-dot.offline { background: #e05a5a; box-shadow: 0 0 8px rgba(224,90,90,0.6); }
-
-    /* Titre ODAL */
     .server-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 63px;
+      font-size: clamp(48px, 5vw, 63px);
       font-weight: 700;
       letter-spacing: 10px;
       color: #c9a227;
-      text-shadow:
-        0 0 20px rgba(201,162,39,0.5),
-        0 0 60px rgba(201,162,39,0.2),
-        0 2px 4px rgba(0,0,0,0.8);
+      text-shadow: 0 0 20px rgba(201,162,39,0.5), 0 0 60px rgba(201,162,39,0.2), 0 2px 4px rgba(0,0,0,0.8);
       line-height: 1;
     }
-
-    /* Ligne décorative sous titre */
-    .title-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: -4px 0 2px;
-    }
+    .title-divider { display: flex; align-items: center; gap: 12px; margin: -4px 0 2px; }
     .title-divider span { color: rgba(201,162,39,0.5); font-size: 17px; }
     .title-divider::before, .title-divider::after {
       content: '';
@@ -265,178 +262,123 @@
     }
     .title-divider::after { background: linear-gradient(270deg, transparent, rgba(201,162,39,0.5)); }
 
-    /* Info utilisateur */
-    #user-info {
-      font-size: 15px;
-      color: rgba(232,213,176,0.6);
-      letter-spacing: 1px;
-      display: none;
-      font-weight: 300;
-    }
-    #user-info strong { color: #c9a227; font-weight: 400; }
-
     /* Bouton principal */
+    #join-row { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+    #join-spacer { width: 46px; flex-shrink: 0; }
     #btn-join {
-      margin-top: 6px;
       background: linear-gradient(180deg, #c9a227 0%, #a07c18 50%, #8a6912 100%);
       color: #1a0e00;
       border: none;
       cursor: pointer;
       border-radius: 3px;
       font-family: 'Cinzel', serif;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      padding: 14px 52px;
-      width: 280px;
-      position: relative;
+      padding: 15px 20px;
+      width: 320px;
+      white-space: nowrap;
       transition: all 0.2s;
-      box-shadow:
-        0 0 20px rgba(201,162,39,0.3),
-        0 4px 12px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,220,100,0.4);
+      box-shadow: 0 0 20px rgba(201,162,39,0.3), 0 4px 12px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,220,100,0.4);
     }
-    #btn-join:hover {
+    #btn-join:hover:not(:disabled) {
       background: linear-gradient(180deg, #e0b830 0%, #c9a227 50%, #a07c18 100%);
-      box-shadow:
-        0 0 35px rgba(201,162,39,0.5),
-        0 4px 16px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,220,100,0.5);
+      box-shadow: 0 0 35px rgba(201,162,39,0.5), 0 4px 16px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,220,100,0.5);
       transform: translateY(-1px);
     }
-    #btn-join:active { transform: translateY(1px); }
-    #btn-join:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-
-    /* Barre de progression */
-    #progress-zone {
-      width: 360px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      margin-top: 4px;
-    }
-    #social-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 19px;
-      min-height: 44px;
-      margin-top: 4px;
-    }
-    .social-link {
+    #btn-join:active:not(:disabled) { transform: translateY(1px); }
+    #btn-join:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+    #btn-join.running { opacity: 0.75; cursor: default; background: linear-gradient(180deg, #6d5a2a 0%, #4e4020 100%); color: #e8d5b0; }
+    #btn-settings {
       -webkit-app-region: no-drag;
-      width: 42px;
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: rgba(201,162,39,0.9);
+      flex-shrink: 0;
+      width: 46px; height: 46px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(201,162,39,0.08);
+      border: 1px solid rgba(201,162,39,0.4);
+      border-radius: 8px;
+      color: rgba(201,162,39,0.75);
       cursor: pointer;
-      box-shadow: none;
-      transition: color 0.2s, transform 0.2s, filter 0.2s;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      transition: all 0.2s;
     }
-    .social-link svg {
-      width: 27px;
-      height: 27px;
-      display: block;
+    #btn-settings:hover { color: #c9a227; background: rgba(201,162,39,0.18); border-color: #c9a227; transform: translateY(-1px); }
+
+    /* Progression du lancement */
+    #progress-zone { width: 380px; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px; }
+    #progress-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      min-height: 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(201,162,39,0.55);
     }
-    .social-link:hover {
-      color: #f0d36b;
-      background: transparent;
-      transform: translateY(-2px) scale(1.12);
-      filter: drop-shadow(0 0 7px rgba(201,162,39,0.6));
-    }
-    .social-link:active { transform: translateY(0); }
+    #progress-step { color: rgba(201,162,39,0.75); }
     #progress-bar-bg {
       width: 100%;
-      height: 3px;
-      background: rgba(201,162,39,0.1);
-      border-radius: 2px;
+      height: 7px;
+      background: rgba(201,162,39,0.12);
+      border: 1px solid rgba(201,162,39,0.2);
+      border-radius: 4px;
       overflow: hidden;
+      opacity: 0.35;
+      transition: opacity 0.3s;
     }
+    #progress-zone.active #progress-bar-bg { opacity: 1; }
     #progress-bar {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #8a6912, #c9a227, #e0c050);
-      border-radius: 2px;
       transition: width 0.3s ease;
       box-shadow: 0 0 8px rgba(201,162,39,0.6);
     }
     #status-text {
-      font-size: 13px;
-      color: rgba(201,162,39,0.4);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-family: 'Cinzel', serif;
+      min-height: 18px;
+      font-size: 14px;
+      color: rgba(232,213,176,0.7);
+      letter-spacing: 0.3px;
+      text-align: center;
     }
-
-    /* Bannière update */
-    #update-banner {
-      display: none;
-      position: absolute;
-      top: 36px; left: 0; right: 0;
-      background: linear-gradient(90deg, rgba(201,162,39,0.15), rgba(201,162,39,0.08));
-      border-bottom: 1px solid rgba(201,162,39,0.3);
-      padding: 7px 16px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      z-index: 5;
-    }
-    #update-banner span {
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      color: rgba(201,162,39,0.8);
-      letter-spacing: 2px;
-    }
-    #update-btn {
-      background: rgba(201,162,39,0.2);
-      border: 1px solid rgba(201,162,39,0.5);
-      color: #c9a227;
+    #status-text.error { color: #e88; }
+    #status-text.ok { color: #4ade80; }
+    #social-links { display: flex; align-items: center; justify-content: center; gap: 22px; min-height: 44px; margin-top: 2px; }
+    .social-link {
+      -webkit-app-region: no-drag;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(201,162,39,0.25);
+      border-radius: 4px;
+      background: transparent;
+      color: rgba(201,162,39,0.85);
+      cursor: pointer;
       font-family: 'Cinzel', serif;
       font-size: 12px;
-      letter-spacing: 2px;
-      padding: 4px 12px;
-      border-radius: 2px;
-      cursor: pointer;
-      transition: all 0.2s;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
     }
-    #update-btn:hover { background: rgba(201,162,39,0.35); }
+    .social-link svg { width: 20px; height: 20px; display: block; }
+    .social-link:hover { color: #f0d36b; border-color: rgba(201,162,39,0.6); background: rgba(201,162,39,0.08); }
 
     /* Écran de vérification et de mise à jour bloquant */
     #update-gate {
       position: fixed;
-      top: 36px;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      top: 36px; left: 0; right: 0; bottom: 0;
       z-index: 35;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       background:
         radial-gradient(circle at 50% 42%, rgba(201,162,39,0.12), transparent 32%),
         linear-gradient(180deg, rgba(8,7,5,0.94), rgba(5,5,4,0.985));
       backdrop-filter: blur(12px);
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-    #update-gate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    #update-gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .update-gate-card {
       width: min(520px, calc(100vw - 64px));
       padding: 48px 52px 42px;
@@ -447,11 +389,9 @@
       clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
     }
     .update-gate-mark {
-      width: 74px;
-      height: 74px;
+      width: 74px; height: 74px;
       margin: 0 auto 24px;
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       border: 1px solid rgba(201,162,39,0.48);
       color: #d6b54a;
       font: 30px 'Cinzel', serif;
@@ -459,47 +399,12 @@
       transform: rotate(45deg);
     }
     .update-gate-mark span { transform: rotate(-45deg); }
-    #update-gate-title {
-      margin: 0 0 12px;
-      color: #e5c85f;
-      font: 600 22px 'Cinzel', serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-    #update-gate-message {
-      min-height: 42px;
-      margin: 0 auto 27px;
-      color: rgba(232,213,176,0.62);
-      font-size: 14px;
-      line-height: 1.6;
-      letter-spacing: 0.5px;
-    }
-    .update-gate-progress {
-      height: 5px;
-      overflow: hidden;
-      border: 1px solid rgba(201,162,39,0.18);
-      background: rgba(201,162,39,0.07);
-    }
-    #update-gate-progress-bar {
-      width: 7%;
-      height: 100%;
-      background: linear-gradient(90deg, #71520d, #c9a227, #efd66d);
-      box-shadow: 0 0 12px rgba(201,162,39,0.5);
-      transition: width 0.3s ease;
-    }
-    #update-gate-percent {
-      margin-top: 10px;
-      color: rgba(201,162,39,0.55);
-      font: 12px 'Cinzel', serif;
-      letter-spacing: 2px;
-    }
-    .update-gate-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      min-height: 40px;
-      margin-top: 22px;
-    }
+    #update-gate-title { margin: 0 0 12px; color: #e5c85f; font: 600 22px 'Cinzel', serif; letter-spacing: 3px; text-transform: uppercase; }
+    #update-gate-message { min-height: 42px; margin: 0 auto 27px; color: rgba(232,213,176,0.62); font-size: 14px; line-height: 1.6; letter-spacing: 0.5px; }
+    .update-gate-progress { height: 5px; overflow: hidden; border: 1px solid rgba(201,162,39,0.18); background: rgba(201,162,39,0.07); }
+    #update-gate-progress-bar { width: 7%; height: 100%; background: linear-gradient(90deg, #71520d, #c9a227, #efd66d); box-shadow: 0 0 12px rgba(201,162,39,0.5); transition: width 0.3s ease; }
+    #update-gate-percent { margin-top: 10px; color: rgba(201,162,39,0.55); font: 12px 'Cinzel', serif; letter-spacing: 2px; }
+    .update-gate-actions { display: flex; justify-content: center; gap: 12px; min-height: 40px; margin-top: 22px; }
     .update-gate-action {
       display: none;
       padding: 10px 22px;
@@ -514,18 +419,11 @@
     .update-gate-action:hover { background: rgba(201,162,39,0.2); }
     .update-gate-action.visible { display: inline-flex; }
     .update-gate-action:disabled { opacity: 0.45; cursor: wait; }
-    #update-gate-version {
-      margin-top: 16px;
-      color: rgba(201,162,39,0.28);
-      font: 11px 'Cinzel', serif;
-      letter-spacing: 2px;
-    }
+    #update-gate-version { margin-top: 16px; color: rgba(201,162,39,0.28); font: 11px 'Cinzel', serif; letter-spacing: 2px; }
 
-    /* Version */
     #version {
       position: absolute;
-      bottom: 10px;
-      right: 74px;
+      bottom: 10px; right: 74px;
       font-family: 'Cinzel', serif;
       font-size: 12px;
       color: rgba(201,162,39,0.2);
@@ -533,13 +431,7 @@
     }
 
     /* Formulaires */
-    #auth-zone {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 280px;
-    }
+    #auth-zone { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 320px; }
     .auth-view { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .auth-view.hidden { display: none; }
     .login-input {
@@ -555,94 +447,76 @@
       transition: border-color 0.2s;
       user-select: text;
     }
-    .login-input::placeholder { color: rgba(201,162,39,0.25); }
+    .login-input::placeholder { color: rgba(201,162,39,0.3); }
     .login-input:focus { border-color: rgba(201,162,39,0.6); background: rgba(201,162,39,0.08); }
-
+    .login-input.invalid { border-color: #e05a5a; background: rgba(224,90,90,0.08); }
+    .form-error {
+      width: 100%;
+      display: none;
+      padding: 8px 12px;
+      border: 1px solid rgba(224,90,90,0.45);
+      border-left-width: 3px;
+      border-radius: 3px;
+      background: rgba(224,90,90,0.1);
+      color: #f0a0a0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .form-error.visible { display: block; }
     .password-field { position: relative; width: 100%; }
     .password-field .login-input { padding-right: 38px; }
     .toggle-pw {
-      position: absolute;
-      right: 6px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-      display: flex;
-      color: rgba(232,213,176,0.55);
-      transition: color 0.2s;
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; padding: 6px; display: flex;
+      color: rgba(232,213,176,0.55); transition: color 0.2s;
     }
     .toggle-pw svg { display: block; width: 17px; height: 17px; }
     .toggle-pw:hover { color: #e0c050; }
     .toggle-pw.active { color: #c9a227; }
     .auth-switch {
       font-size: 13px;
-      color: rgba(201,162,39,0.35);
+      color: rgba(201,162,39,0.4);
       text-align: center;
       margin-top: 2px;
       font-family: 'Cinzel', serif;
       letter-spacing: 1px;
-    }
-    .auth-switch button {
-      background: none; border: none; cursor: pointer;
-      color: rgba(201,162,39,0.7); font-family: 'Cinzel', serif;
-      font-size: 13px; letter-spacing: 1px; padding: 0;
-      text-decoration: underline;
-    }
-    .auth-switch button:hover { color: #c9a227; }
-
-    .remember-row {
       display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      color: rgba(232,213,176,0.5);
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      margin-top: -2px;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .remember-row input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      margin: 0;
+    .remember-row {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; color: rgba(232,213,176,0.6); letter-spacing: 0.3px;
+      cursor: pointer; margin-top: -2px;
+    }
+    .remember-row input[type="checkbox"], .choice-row input[type="radio"] {
+      appearance: none; -webkit-appearance: none;
+      width: 16px; height: 16px; flex-shrink: 0; margin: 0;
       border: 1px solid rgba(201,162,39,0.45);
       border-radius: 3px;
       background: rgba(201,162,39,0.05);
-      cursor: pointer;
-      position: relative;
-      transition: all 0.2s;
+      cursor: pointer; position: relative; transition: all 0.2s;
     }
-    .remember-row input[type="checkbox"]:hover {
-      border-color: #c9a227;
-      background: rgba(201,162,39,0.14);
-    }
-    .remember-row input[type="checkbox"]:checked {
+    .choice-row input[type="radio"] { border-radius: 50%; }
+    .remember-row input:hover, .choice-row input:hover { border-color: #c9a227; background: rgba(201,162,39,0.14); }
+    .remember-row input:checked, .choice-row input:checked {
       background: linear-gradient(180deg, #e0b830 0%, #c9a227 50%, #a07c18 100%);
       border-color: #c9a227;
       box-shadow: 0 0 8px rgba(201,162,39,0.4);
     }
     .remember-row input[type="checkbox"]:checked::after {
-      content: '';
-      position: absolute;
-      left: 5px;
-      top: 2px;
-      width: 4px;
-      height: 8px;
-      border: solid #1a0e00;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
+      content: ''; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px;
+      border: solid #1a0e00; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .choice-row input[type="radio"]:checked::after {
+      content: ''; position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: #1a0e00;
     }
 
-    #account-picker { position: relative; width: 280px; }
+    #account-picker { position: relative; width: 320px; }
     #account-dropdown-trigger {
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       background: rgba(201,162,39,0.05);
       border: 1px solid rgba(201,162,39,0.25);
       border-radius: 3px;
@@ -653,122 +527,80 @@
       cursor: pointer;
       transition: border-color 0.2s;
     }
-    #account-dropdown-trigger:hover { border-color: rgba(201,162,39,0.5); }
+    #account-dropdown-trigger:hover, #account-dropdown-trigger:focus-visible { border-color: rgba(201,162,39,0.5); outline: none; }
     #account-dropdown-trigger .dropdown-chevron { color: rgba(201,162,39,0.5); flex-shrink: 0; transition: transform 0.2s; }
     #account-dropdown-trigger.open .dropdown-chevron { transform: rotate(180deg); }
     #account-dropdown-menu {
       position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
+      top: calc(100% + 6px); left: 0; right: 0;
       background: linear-gradient(180deg, #0a1220 0%, #060a12 100%);
       border: 1px solid rgba(201,162,39,0.3);
       border-radius: 5px;
       padding: 10px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.55);
       z-index: 15;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .account-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .account-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: flex; align-items: center; gap: 10px;
       background: rgba(201,162,39,0.05);
       border: 1px solid rgba(201,162,39,0.2);
       border-radius: 4px;
       padding: 8px 10px;
       cursor: pointer;
       transition: all 0.2s;
+      width: 100%;
+      color: inherit;
+      font: inherit;
+      text-align: left;
     }
-    .account-row:hover { border-color: rgba(201,162,39,0.5); background: rgba(201,162,39,0.1); }
+    .account-row:hover, .account-row:focus-visible { border-color: rgba(201,162,39,0.5); background: rgba(201,162,39,0.1); outline: none; }
     .account-row.active { border-color: rgba(201,162,39,0.6); background: rgba(201,162,39,0.12); }
     .account-row.active .account-row-name { color: #c9a227; }
-    .account-row-avatar {
-      width: 26px; height: 26px;
-      image-rendering: pixelated;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-    .account-row-name {
-      flex: 1;
-      font-size: 15px;
-      color: #e8d5b0;
-    }
+    .account-row-avatar { width: 26px; height: 26px; image-rendering: pixelated; border-radius: 3px; flex-shrink: 0; }
+    .account-row-name { flex: 1; font-size: 15px; color: #e8d5b0; }
     .account-row-remove {
-      background: none;
-      border: none;
-      color: rgba(232,213,176,0.3);
-      cursor: pointer;
-      font-size: 15px;
-      padding: 4px;
-      transition: color 0.2s;
+      background: none; border: none; color: rgba(232,213,176,0.3);
+      cursor: pointer; font-size: 15px; padding: 4px; transition: color 0.2s;
     }
     .account-row-remove:hover { color: #e07a7a; }
     .account-section-label {
-      font-family: 'Cinzel', serif;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      color: rgba(201,162,39,0.4);
-      text-transform: uppercase;
-      margin-top: 16px;
+      font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 1.5px;
+      color: rgba(201,162,39,0.4); text-transform: uppercase; margin-top: 16px;
     }
 
-    #user-info {
-      display: none;
-      position: absolute;
-      right: calc(100% + 28px);
-      top: 50%;
-      transform: translateY(-50%);
-    }
+    /* Carte joueur */
+    #user-info { display: none; position: absolute; right: calc(100% + 20px); top: 50%; transform: translateY(-50%); }
     #skin-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
       background: rgba(201,162,39,0.05);
       border: 1px solid rgba(201,162,39,0.25);
       border-radius: 6px;
-      padding: 20px 24px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      padding: 16px 18px 14px;
       white-space: nowrap;
     }
-    #skin-card:hover { border-color: rgba(201,162,39,0.5); background: rgba(201,162,39,0.09); }
-    #skin-viewer-3d {
-      width: 190px;
-      height: 300px;
-      cursor: grab;
-      flex-shrink: 0;
-    }
+    #skin-viewer-3d { width: 170px; height: 260px; cursor: grab; flex-shrink: 0; }
     #skin-viewer-3d:active { cursor: grabbing; }
     #skin-card-info { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
     #username-display-line { font-size: 15px; color: rgba(232,213,176,0.6); font-weight: 300; }
-    #grade-display {
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      letter-spacing: 2px;
-      color: rgba(201,162,39,0.6);
-      text-transform: uppercase;
-    }
+    #username-display { color: #c9a227; font-weight: 400; }
+    #grade-display { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: rgba(201,162,39,0.6); text-transform: uppercase; }
+    #skin-card-status { font-size: 12px; min-height: 14px; color: rgba(232,213,176,0.6); }
 
+    /* Paramètres */
     #settings-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: rgba(2,4,8,0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       z-index: 20;
       -webkit-app-region: no-drag;
     }
     #settings-overlay.hidden { display: none; }
     #settings-panel {
       position: relative;
-      width: 680px;
-      height: 420px;
+      width: min(720px, calc(100vw - 80px));
+      height: min(460px, calc(100vh - 120px));
       background: linear-gradient(180deg, #0a1220 0%, #060a12 100%);
       border: 1px solid rgba(201,162,39,0.35);
       border-radius: 6px;
@@ -777,118 +609,76 @@
       overflow: hidden;
     }
     #settings-close {
-      position: absolute;
-      top: 14px; right: 16px;
-      background: none;
-      border: none;
-      color: rgba(232,213,176,0.4);
-      font-size: 19px;
-      cursor: pointer;
-      z-index: 2;
-      transition: color 0.2s;
+      position: absolute; top: 14px; right: 16px;
+      background: none; border: none;
+      color: rgba(232,213,176,0.4); font-size: 19px; cursor: pointer; z-index: 2; transition: color 0.2s;
     }
     #settings-close:hover { color: #c9a227; }
-
     #settings-sidebar {
-      width: 180px;
-      flex-shrink: 0;
+      width: 170px; flex-shrink: 0;
       background: rgba(0,0,0,0.25);
       border-right: 1px solid rgba(201,162,39,0.15);
       padding: 20px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .settings-tab {
-      background: none;
-      border: none;
-      text-align: left;
+      background: none; border: none; text-align: left;
       color: rgba(232,213,176,0.55);
-      font-family: 'Cinzel', serif;
-      font-size: 14px;
-      letter-spacing: 1.5px;
-      padding: 10px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s;
+      font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 1.5px;
+      padding: 10px 12px; border-radius: 4px; cursor: pointer; transition: all 0.2s;
     }
     .settings-tab:hover { color: #e8d5b0; background: rgba(201,162,39,0.06); }
     .settings-tab.active { color: #c9a227; background: rgba(201,162,39,0.12); }
-
-    #settings-content {
-      flex: 1;
-      padding: 30px 36px;
-      overflow-y: auto;
-    }
+    .settings-tab:focus-visible { outline: 1px solid rgba(201,162,39,0.6); }
+    #settings-content { flex: 1; padding: 28px 34px; overflow-y: auto; }
+    #settings-content::-webkit-scrollbar { width: 6px; }
+    #settings-content::-webkit-scrollbar-thumb { background: rgba(201,162,39,0.25); border-radius: 3px; }
     .settings-tab-content.hidden { display: none !important; }
     .settings-page-title {
-      font-family: 'Cinzel', serif;
-      font-size: 20px;
-      letter-spacing: 2px;
-      color: #c9a227;
-      text-transform: uppercase;
-      margin-bottom: 22px;
+      font-family: 'Cinzel', serif; font-size: 20px; letter-spacing: 2px;
+      color: #c9a227; text-transform: uppercase; margin-bottom: 18px;
     }
-    #tab-account { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-    #settings-skin {
-      width: 140px;
-      height: 140px;
-      image-rendering: pixelated;
-      border: 1px solid rgba(201,162,39,0.4);
-      border-radius: 5px;
+    .settings-section { margin-bottom: 24px; }
+    .settings-section-title {
+      font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px;
+      color: rgba(201,162,39,0.5); text-transform: uppercase; margin-bottom: 10px;
     }
-    #settings-username {
-      font-family: 'Cinzel', serif;
-      font-size: 19px;
-      color: #e8d5b0;
-      letter-spacing: 1px;
-    }
-    .settings-action-btn {
-      background: rgba(201,162,39,0.1);
-      border: 1px solid rgba(201,162,39,0.35);
-      color: #c9a227;
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 10px 18px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .settings-action-btn:hover { background: rgba(201,162,39,0.2); }
-    .settings-desc {
-      font-size: 15px;
-      color: rgba(232,213,176,0.55);
-      line-height: 1.5;
-      max-width: 420px;
-      margin-bottom: 18px;
-    }
-    .settings-action-btn.danger {
-      color: #e07a7a;
-      border-color: rgba(224,90,90,0.35);
-      background: rgba(224,90,90,0.08);
-    }
-    .settings-action-btn.danger:hover { background: rgba(224,90,90,0.16); }
+    .settings-desc { font-size: 14px; color: rgba(232,213,176,0.6); line-height: 1.5; max-width: 440px; margin-bottom: 12px; }
+    .settings-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .settings-feedback { font-size: 13px; min-height: 16px; margin-top: 8px; color: rgba(232,213,176,0.6); }
+    .settings-feedback.ok { color: #4ade80; }
+    .settings-feedback.error { color: #e88; }
 
-    .setting-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-    .setting-row label {
-      font-size: 14px;
-      color: rgba(232,213,176,0.7);
-      letter-spacing: 0.5px;
+    #account-head { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
+    #settings-skin { width: 96px; height: 96px; image-rendering: pixelated; border: 1px solid rgba(201,162,39,0.4); border-radius: 5px; background: rgba(0,0,0,0.3); }
+    #settings-username { font-family: 'Cinzel', serif; font-size: 19px; color: #e8d5b0; letter-spacing: 1px; }
+    #settings-grade { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: rgba(201,162,39,0.6); text-transform: uppercase; margin-top: 4px; }
+
+    .ram-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: rgba(232,213,176,0.8); margin-bottom: 6px; }
+    .ram-head strong { color: #c9a227; font-size: 18px; }
+    .ram-hint { font-size: 12px; color: rgba(232,213,176,0.5); }
+    .ram-hint.warn { color: #f0b060; }
+    .ram-hint.danger { color: #e88; }
+    #ram-slider { width: 100%; accent-color: #c9a227; margin: 2px 0 4px; }
+    .ram-scale { display: flex; justify-content: space-between; font-size: 11px; color: rgba(201,162,39,0.45); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+    .choice-row { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(232,213,176,0.75); cursor: pointer; margin-bottom: 6px; }
+
+    .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 460px; }
+    .folder-card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+      padding: 12px 14px;
+      background: rgba(201,162,39,0.05);
+      border: 1px solid rgba(201,162,39,0.22);
+      border-radius: 5px;
+      color: inherit; font: inherit; text-align: left; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .setting-row input[type="range"] {
-      width: 100%;
-      accent-color: #c9a227;
-    }
+    .folder-card:hover, .folder-card:focus-visible { border-color: rgba(201,162,39,0.55); background: rgba(201,162,39,0.1); outline: none; }
+    .folder-card b { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 1px; color: #c9a227; }
+    .folder-card span { font-size: 12.5px; color: rgba(232,213,176,0.6); line-height: 1.4; }
   </style>
 </head>
 <body>
-
-  <div id="update-banner">
-    <span id="update-text">Mise à jour disponible</span>
-    <button id="update-btn" onclick="doUpdate()">Télécharger</button>
-  </div>
 
   <div id="update-gate" aria-live="polite">
     <div class="update-gate-card">
@@ -909,7 +699,6 @@
 
   <div id="bg"></div>
   <div id="glow"></div>
-  <div id="stars"></div>
   <div id="lines-top"></div>
   <div id="lines-bottom"></div>
   <div class="corner tl"></div>
@@ -920,140 +709,157 @@
   <div id="titlebar">
     <span>Odal · Launcher</span>
     <div class="win-btns">
-      <button class="win-btn" id="btn-min">—</button>
-      <button class="win-btn" id="btn-close">✕</button>
+      <button class="win-btn" id="btn-min" title="Réduire">—</button>
+      <button class="win-btn" id="btn-close" title="Fermer">✕</button>
     </div>
   </div>
 
-  <div id="settings-overlay" class="hidden">
+  <div id="settings-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="Paramètres">
     <div id="settings-panel">
-      <button id="settings-close" title="Fermer">✕</button>
+      <button id="settings-close" title="Fermer (Échap)">✕</button>
 
       <div id="settings-sidebar">
         <button class="settings-tab active" data-tab="account">Compte</button>
-        <button class="settings-tab" data-tab="skin">Skin</button>
-        <button class="settings-tab" data-tab="params">Paramètres</button>
-        <button class="settings-tab" data-tab="resourcepacks">Packs de ressources</button>
-        <button class="settings-tab" data-tab="shaderpacks">Packs de shaders</button>
-        <button class="settings-tab" data-tab="screenshots">Captures d'écran</button>
-        <button class="settings-tab" data-tab="crashreports">Rapports de crash</button>
+        <button class="settings-tab" data-tab="game">Jeu</button>
+        <button class="settings-tab" data-tab="folders">Dossiers</button>
       </div>
 
       <div id="settings-content">
         <div id="tab-account" class="settings-tab-content">
           <div class="settings-page-title">Mon compte</div>
-          <div id="settings-username">Non connecté</div>
-          <div class="account-section-label">Comptes enregistrés</div>
-          <div id="settings-account-list" class="account-list"></div>
-          <button id="btn-add-account" class="settings-action-btn">+ Ajouter un compte</button>
-        </div>
-
-        <div id="tab-skin" class="settings-tab-content hidden">
-          <div class="settings-page-title">Skin</div>
-          <p class="settings-desc" id="skin-tab-empty">Connecte-toi pour voir ton skin.</p>
-          <img id="settings-skin" alt="" style="display:none;">
-          <button id="btn-change-skin" class="settings-action-btn" style="display:none; margin-top:16px;">Changer de skin</button>
-          <p class="settings-desc" id="skin-upload-status" style="display:none; margin-top:10px;"></p>
-        </div>
-
-        <div id="tab-params" class="settings-tab-content hidden">
-          <div class="settings-page-title">Paramètres</div>
-          <div class="setting-row">
-            <label>Mémoire allouée : <strong id="ram-value">4</strong> Go</label>
-            <input type="range" id="ram-slider" min="1" max="16" step="1" value="4">
+          <div id="account-head">
+            <img id="settings-skin" alt="">
+            <div>
+              <div id="settings-username">Non connecté</div>
+              <div id="settings-grade"></div>
+            </div>
           </div>
-          <label class="remember-row"><input type="checkbox" id="close-on-launch"> Fermer le launcher une fois le jeu lancé</label>
+          <div class="settings-section">
+            <div class="settings-section-title">Skin</div>
+            <p class="settings-desc">Un fichier PNG 64×64. Le nouveau skin apparaît en jeu à la prochaine connexion.</p>
+            <div class="settings-row">
+              <button id="btn-change-skin" class="btn-secondary">Changer de skin</button>
+              <button id="btn-site-profile" class="btn-secondary">Mon profil sur le site</button>
+            </div>
+            <div id="skin-upload-status" class="settings-feedback"></div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">Comptes enregistrés</div>
+            <div id="settings-account-list" class="account-list"></div>
+            <div class="settings-row" style="margin-top: 10px;">
+              <button id="btn-add-account" class="btn-secondary">+ Ajouter un compte</button>
+            </div>
+          </div>
         </div>
 
-        <div id="tab-resourcepacks" class="settings-tab-content hidden">
-          <div class="settings-page-title">Packs de ressources</div>
-          <p class="settings-desc">Place tes fichiers .zip de packs de ressources dans ce dossier pour qu'ils apparaissent en jeu.</p>
-          <button class="settings-action-btn" data-folder="resourcepacks">Ouvrir le dossier</button>
+        <div id="tab-game" class="settings-tab-content hidden">
+          <div class="settings-page-title">Jeu</div>
+          <div class="settings-section">
+            <div class="settings-section-title">Mémoire allouée</div>
+            <div class="ram-head"><span><strong id="ram-value">4</strong> Go</span><span class="ram-hint" id="ram-hint"></span></div>
+            <input type="range" id="ram-slider" min="2" max="16" step="1" value="4" aria-label="Mémoire allouée en Go">
+            <div class="ram-scale"><span id="ram-min-label">2 Go</span><span id="ram-reco-label">Recommandé : 6 Go</span><span id="ram-max-label">16 Go</span></div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">Une fois le jeu lancé</div>
+            <label class="choice-row"><input type="radio" name="after-launch" value="minimize"> Réduire le launcher dans la barre des tâches</label>
+            <label class="choice-row"><input type="radio" name="after-launch" value="keep"> Laisser le launcher ouvert</label>
+            <label class="choice-row"><input type="radio" name="after-launch" value="close"> Fermer le launcher</label>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">Réparer</div>
+            <p class="settings-desc">Le jeu ne démarre plus ou un mod manque ? Cette action réinstalle tous les mods et les fichiers de configuration du pack Odal. Tes options, tes captures et tes packs restent en place.</p>
+            <div class="settings-row">
+              <button id="btn-repair" class="btn-secondary">Réinstaller les mods</button>
+              <button id="btn-open-logs" class="btn-secondary small">Voir le journal du launcher</button>
+            </div>
+            <div id="repair-status" class="settings-feedback"></div>
+          </div>
         </div>
 
-        <div id="tab-shaderpacks" class="settings-tab-content hidden">
-          <div class="settings-page-title">Packs de shaders</div>
-          <p class="settings-desc">Place tes fichiers de shaders (compatibles OptiFine) dans ce dossier.</p>
-          <button class="settings-action-btn" data-folder="shaderpacks">Ouvrir le dossier</button>
-        </div>
-
-        <div id="tab-screenshots" class="settings-tab-content hidden">
-          <div class="settings-page-title">Captures d'écran</div>
-          <p class="settings-desc">Toutes tes captures d'écran prises en jeu (touche F2) sont sauvegardées ici.</p>
-          <button class="settings-action-btn" data-folder="screenshots">Ouvrir le dossier</button>
-        </div>
-
-        <div id="tab-crashreports" class="settings-tab-content hidden">
-          <div class="settings-page-title">Rapports de crash</div>
-          <p class="settings-desc">Si le jeu plante, un rapport détaillé est généré ici — utile pour demander de l'aide.</p>
-          <button class="settings-action-btn" data-folder="crashreports">Ouvrir le dossier</button>
+        <div id="tab-folders" class="settings-tab-content hidden">
+          <div class="settings-page-title">Dossiers</div>
+          <p class="settings-desc">Chaque bouton ouvre le dossier correspondant dans l'explorateur.</p>
+          <div class="folder-grid">
+            <button class="folder-card" data-folder="resourcepacks"><b>Packs de ressources</b><span>Dépose ici tes fichiers .zip, ils apparaissent en jeu.</span></button>
+            <button class="folder-card" data-folder="shaderpacks"><b>Packs de shaders</b><span>Shaders compatibles Iris (format OptiFine).</span></button>
+            <button class="folder-card" data-folder="screenshots"><b>Captures d'écran</b><span>Tes captures prises en jeu avec F2.</span></button>
+            <button class="folder-card" data-folder="crashreports"><b>Rapports de crash</b><span>À joindre quand tu demandes de l'aide après un plantage.</span></button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <div id="content">
-    <div id="news-panel">
-      <div id="news-list">
-        <div class="news-empty">Chargement...</div>
+    <aside id="side-panel">
+      <div class="side-title"><span>Serveur</span></div>
+      <div id="online-box">
+        <div id="online-head"><span id="online-dot"></span><span id="online-text">Connexion…</span></div>
+        <div id="online-players"></div>
+        <div id="online-empty" class="hidden"></div>
       </div>
-    </div>
+      <div class="side-title"><span>Actualités</span><button class="link-btn" id="btn-all-news" style="font-size: 11px;">Tout voir</button></div>
+      <div id="news-list">
+        <div class="news-empty">Chargement…</div>
+      </div>
+    </aside>
 
     <div id="main-panel">
       <div class="server-name">ODAL</div>
       <div class="title-divider"><span>✦</span></div>
-      <div id="server-status">
-        <span id="server-status-dot"></span>
-        <span id="server-status-text">Connexion...</span>
-      </div>
 
-      <!-- Selection d'un compte enregistre : menu deroulant, reste visible connecte ou non -->
       <div id="account-picker" class="hidden">
-        <button type="button" id="account-dropdown-trigger">
+        <button type="button" id="account-dropdown-trigger" aria-haspopup="listbox">
           <span id="account-dropdown-label">Choisir un compte</span>
           <svg class="dropdown-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div id="account-dropdown-menu" class="hidden">
           <div id="account-picker-list" class="account-list"></div>
-          <div class="auth-switch" id="btn-show-manual"><button onclick="openAddAccountForm()">+ Utiliser un autre compte</button></div>
+          <div class="auth-switch" id="btn-show-manual"><button class="link-btn" onclick="openAddAccountForm()">+ Utiliser un autre compte</button></div>
         </div>
       </div>
 
       <div id="auth-zone">
-        <!-- Connexion -->
         <div id="login-view" class="auth-view hidden">
           <input class="login-input" id="input-username" type="text" placeholder="Pseudo Minecraft" maxlength="16" autocomplete="username" spellcheck="false">
           <div class="password-field">
             <input class="login-input" id="input-password" type="password" placeholder="Mot de passe" autocomplete="current-password">
-            <button type="button" class="toggle-pw" data-target="input-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button type="button" class="toggle-pw" data-target="input-password" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
-          <label class="remember-row"><input type="checkbox" id="remember-me"> Se souvenir de moi</label>
-          <div class="auth-switch">Pas de compte ? <button onclick="switchAuth('register')">S'inscrire</button></div>
+          <div class="form-error" id="login-error"></div>
+          <label class="remember-row"><input type="checkbox" id="remember-me" checked> Se souvenir de moi sur cet ordinateur</label>
+          <div class="auth-switch">
+            <span>Pas de compte ? <button class="link-btn" onclick="switchAuth('register')">S'inscrire</button></span>
+            <button class="link-btn" id="btn-forgot">Mot de passe oublié ?</button>
+          </div>
         </div>
-        <!-- Inscription -->
         <div id="register-view" class="auth-view hidden">
-          <input class="login-input" id="reg-username" type="text" placeholder="Pseudo Minecraft" maxlength="16" autocomplete="off" spellcheck="false">
+          <input class="login-input" id="reg-username" type="text" placeholder="Pseudo Minecraft (3 à 16 caractères)" maxlength="16" autocomplete="off" spellcheck="false">
           <input class="login-input" id="reg-email" type="email" placeholder="Adresse e-mail" autocomplete="email" spellcheck="false">
           <div class="password-field">
-            <input class="login-input" id="reg-password" type="password" placeholder="Mot de passe (6 car. min)" autocomplete="new-password">
-            <button type="button" class="toggle-pw" data-target="reg-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <input class="login-input" id="reg-password" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="new-password">
+            <button type="button" class="toggle-pw" data-target="reg-password" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="password-field">
             <input class="login-input" id="reg-confirm" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password">
-            <button type="button" class="toggle-pw" data-target="reg-confirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button type="button" class="toggle-pw" data-target="reg-confirm" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
-          <div class="auth-switch">Déjà un compte ? <button onclick="switchAuth('login')">Se connecter</button></div>
+          <div class="form-error" id="register-error"></div>
+          <div class="auth-switch"><span>Déjà un compte ? <button class="link-btn" onclick="switchAuth('login')">Se connecter</button></span></div>
         </div>
       </div>
 
       <div id="join-row">
         <div id="user-info">
           <div id="skin-card">
-            <canvas id="skin-viewer-3d" width="190" height="300"></canvas>
+            <canvas id="skin-viewer-3d" width="170" height="260" title="Clique-glisse pour tourner"></canvas>
             <div id="skin-card-info">
               <div id="username-display-line"><strong id="username-display"></strong></div>
               <div id="grade-display"></div>
             </div>
+            <button id="btn-card-skin" class="btn-secondary small">Changer de skin</button>
+            <div id="skin-card-status"></div>
           </div>
         </div>
         <span id="join-spacer"></span>
@@ -1064,38 +870,24 @@
       </div>
 
       <div id="progress-zone">
+        <div id="progress-head"><span id="progress-step"></span><span id="progress-percent"></span></div>
         <div id="progress-bar-bg"><div id="progress-bar"></div></div>
         <div id="status-text"></div>
         <div id="social-links" aria-label="Liens Odal">
-          <button class="social-link" id="btn-social-site" type="button" title="Site officiel Odal" aria-label="Ouvrir le site officiel Odal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9S14.3 18.5 12 21M12 3C9.7 5.5 8.5 8.5 8.5 12S9.7 18.5 12 21"></path>
-            </svg>
+          <button class="social-link" id="btn-social-site" type="button" title="Ouvrir odalmc.fr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9S14.3 18.5 12 21M12 3C9.7 5.5 8.5 8.5 8.5 12S9.7 18.5 12 21"></path></svg>
+            <span>Site</span>
           </button>
-          <button class="social-link" id="btn-social-x" type="button" title="Odal sur X" aria-label="Ouvrir X">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"></path>
-            </svg>
-          </button>
-          <button class="social-link" id="btn-social-instagram" type="button" title="Odal sur Instagram" aria-label="Ouvrir Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-              <circle cx="12" cy="12" r="4"></circle>
-              <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle>
-            </svg>
-          </button>
-          <button class="social-link" id="btn-social-discord" type="button" title="Discord Odal" aria-label="Ouvrir Discord">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.25-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.332c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.956 2.419-2.157 2.419Zm7.975 0c-1.181 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.947 2.419-2.157 2.419Z"></path>
-            </svg>
+          <button class="social-link" id="btn-social-discord" type="button" title="Rejoindre la communauté Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.25-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.332c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.956 2.419-2.157 2.419Zm7.975 0c-1.181 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.947 2.419-2.157 2.419Z"></path></svg>
+            <span>Discord</span>
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="version">v1.0.0</div>
+  <div id="version"></div>
 
   <script src="skinview3d.bundle.js"></script>
   <script src="renderer.js"></script>

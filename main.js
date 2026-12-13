@@ -248,8 +248,8 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1366,
     height: 768,
-    minWidth: 1366,
-    minHeight: 768,
+    minWidth: 1200,
+    minHeight: 700,
     frame: false,
     resizable: true,
     webPreferences: {
@@ -286,7 +286,8 @@ const GAME_FOLDERS = {
   resourcepacks: 'resourcepacks',
   shaderpacks: 'shaderpacks',
   screenshots: 'screenshots',
-  crashreports: 'crash-reports'
+  crashreports: 'crash-reports',
+  logs: 'logs'
 };
 
 ipcMain.handle('open-game-folder', (event, key) => {
@@ -326,13 +327,39 @@ ipcMain.handle('upload-skin', async (event, filePath) => {
 ipcMain.handle('get-server-status', async () => {
   try {
     const result = await mcStatus(SERVER_IP, SERVER_PORT, { timeout: 5000 });
-    return { online: true, players: result.players.online, max: result.players.max };
+    const sample = Array.isArray(result.players.sample) ? result.players.sample : [];
+    const names = sample.map((p) => (p && p.name) || '').filter((n) => /^[A-Za-z0-9_]{1,16}$/.test(n)).sort((a, b) => a.localeCompare(b));
+    return { online: true, players: result.players.online, max: result.players.max, names };
   } catch (err) {
     return { online: false };
   }
 });
 
+const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function dateCourte(value) {
+  const d = new Date(String(value || '').replace(' ', 'T'));
+  if (Number.isNaN(d.getTime())) return String(value || '');
+  return `${String(d.getDate()).padStart(2, '0')} ${MOIS_FR[d.getMonth()]} ${d.getFullYear()}`;
+}
+
 ipcMain.handle('get-news', async () => {
+  // Les actualites publiees sur le site, telles que les redige l'equipe : plus de fichier a
+  // mettre a jour a la main pour le launcher.
+  try {
+    const data = await httpsGet(`https://${SITE_API}/api/news.php?action=list&limit=8`);
+    const parsed = JSON.parse(data);
+    const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.news) ? parsed.news : []);
+    if (items.length) {
+      return items.map((n) => ({
+        id: n.id,
+        date: dateCourte(n.created_at),
+        title: n.title,
+        excerpt: n.excerpt || ''
+      }));
+    }
+  } catch (err) {
+    logToFile('NEWS', 'Liste du site indisponible : ' + err.message);
+  }
   try {
     const data = await httpsGet(`https://${SITE_API}/news.json`);
     const news = JSON.parse(data);
@@ -422,7 +449,7 @@ ipcMain.handle('login-with-saved-account', async (event, username) => {
 });
 
 const SETTINGS_PATH = path.join(app.getPath('userData'), 'settings.json');
-const DEFAULT_SETTINGS = { ramGB: 4, closeOnLaunch: false };
+const DEFAULT_SETTINGS = { ramGB: 4, closeOnLaunch: false, afterLaunch: 'minimize' };
 
 function loadSettings() {
   try {
@@ -490,12 +517,12 @@ ipcMain.handle('launch', async (event) => {
   const modsDir = path.join(GAME_DIR, 'mods');
   if (!fs.existsSync(modsDir)) fs.mkdirSync(modsDir, { recursive: true });
 
-  send(event, 'status', 'Vérification de Fabric...');
-  send(event, 'progress', 5);
-
+  send(event, 'step', { step: 1, label: 'Java' });
   send(event, 'status', 'Vérification de Java 21...');
+  send(event, 'progress', 5);
   const javaPath = await ensureJava21(GAME_DIR, event);
 
+  send(event, 'step', { step: 2, label: 'Mods et configuration' });
   send(event, 'status', 'Vérification des mods...');
   send(event, 'progress', 45);
   await syncMods(modsDir, event);
@@ -514,6 +541,7 @@ ipcMain.handle('launch', async (event) => {
   // servi par meta.fabricmc.net, que MCLC sait lancer en version custom.
   const FABRIC_PROFILE = `fabric-loader-${FABRIC_LOADER_VERSION}-${MINECRAFT_VERSION}`;
   const profileJson = path.join(GAME_DIR, 'versions', FABRIC_PROFILE, `${FABRIC_PROFILE}.json`);
+  send(event, 'step', { step: 3, label: 'Fichiers du jeu' });
   if (!fs.existsSync(profileJson)) {
     send(event, 'status', 'Installation de Fabric...');
     fs.mkdirSync(path.dirname(profileJson), { recursive: true });
@@ -526,21 +554,35 @@ ipcMain.handle('launch', async (event) => {
   }
   const profil = JSON.parse(fs.readFileSync(profileJson, 'utf8'));
 
-  send(event, 'status', 'Lancement du jeu...');
+  send(event, 'status', 'Vérification des fichiers du jeu...');
   send(event, 'progress', 60);
 
   const launcher = new Client();
 
+  const LIBELLES_TELECHARGEMENT = {
+    assets: 'ressources du jeu',
+    natives: 'bibliothèques natives',
+    classes: 'bibliothèques Java',
+    'classes-maven-custom': 'bibliothèques Fabric',
+    'classes-custom': 'bibliothèques Fabric',
+    'client-jar': 'client Minecraft'
+  };
   launcher.on('progress', (e) => {
     const p = 60 + Math.round((e.task / e.total) * 35);
     send(event, 'progress', p);
-    send(event, 'status', `Téléchargement : ${e.type}`);
+    const quoi = LIBELLES_TELECHARGEMENT[e.type] || e.type;
+    send(event, 'status', `Téléchargement des ${quoi} (${e.task} / ${e.total})`);
   });
 
   launcher.on('close', () => {
     send(event, 'status', 'Le jeu est fermé.');
     send(event, 'progress', 0);
     send(event, 'game-closed');
+    // Le launcher revient au premier plan quand le jeu se ferme, pour relancer en un clic.
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
+    }
   });
 
   launcher.on('data', (data) => {
@@ -584,10 +626,57 @@ ipcMain.handle('launch', async (event) => {
     memory: { max: `${settings.ramGB}G`, min: '1G' }
   });
 
+  send(event, 'step', { step: 4, label: 'Lancement' });
   send(event, 'progress', 100);
   send(event, 'status', 'Jeu lancé !');
+  send(event, 'game-started');
 
-  if (settings.closeOnLaunch) app.quit();
+  const apres = settings.afterLaunch || (settings.closeOnLaunch ? 'close' : 'minimize');
+  if (apres === 'close') {
+    app.quit();
+  } else if (apres === 'minimize' && mainWindow && !mainWindow.isDestroyed()) {
+    // Le jeu prend l'ecran : le launcher s'efface dans la barre des taches.
+    setTimeout(() => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.minimize(); }, 1500);
+  }
+  return { success: true };
+});
+
+// Reparation : on retire tous les jars du dossier mods, puis la synchronisation habituelle
+// les remet depuis le pack embarque. Les configurations du pack sont reecrites aussi.
+ipcMain.handle('repair-mods', async (event) => {
+  if (updateGateOpen) return { success: false, error: 'Attends la fin de la vérification de mise à jour.' };
+  const modsDir = path.join(GAME_DIR, 'mods');
+  if (!fs.existsSync(modsDir)) fs.mkdirSync(modsDir, { recursive: true });
+  try {
+    for (const file of fs.readdirSync(modsDir)) {
+      if (!file.toLowerCase().endsWith('.jar')) continue;
+      try {
+        fs.unlinkSync(path.join(modsDir, file));
+      } catch (err) {
+        if (err && (err.code === 'EBUSY' || err.code === 'EPERM')) {
+          return { success: false, error: 'Ferme le jeu avant de réparer : ' + file + ' est encore utilisé.' };
+        }
+        throw err;
+      }
+    }
+    send(event, 'step', { step: 2, label: 'Réinstallation des mods' });
+    await syncMods(modsDir, event);
+    ensureDistantHorizonsDefault(GAME_DIR);
+    disableDistantHorizonsAutoUpdate(GAME_DIR);
+    ensureShoulderSurfingDefault(GAME_DIR);
+    ensureCustomSkinLoaderConfig(GAME_DIR);
+    ensureBundledResourcePacks(GAME_DIR, path.join(__dirname, 'resourcepacks-pack'));
+    ensureBundledEmotes(GAME_DIR, path.join(__dirname, 'emotes-pack'));
+    const count = fs.readdirSync(modsDir).filter((f) => f.toLowerCase().endsWith('.jar')).length;
+    send(event, 'progress', 0);
+    send(event, 'status', '');
+    logToFile('REPAIR', `mods reinstalles : ${count}`);
+    return { success: true, count };
+  } catch (err) {
+    logToFile('REPAIR', err);
+    send(event, 'progress', 0);
+    return { success: false, error: String(err && err.message ? err.message : err) };
+  }
 });
 
 function findJavaw(gameDir) {

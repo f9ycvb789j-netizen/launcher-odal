@@ -24,5 +24,6 @@ contextBridge.exposeInMainWorld('launcher', {
   logout: () => ipcRenderer.invoke('logout'),
   openGameFolder: (key) => ipcRenderer.invoke('open-game-folder', key),
   pickSkinFile: () => ipcRenderer.invoke('pick-skin-file'),
-  uploadSkin: (filePath) => ipcRenderer.invoke('upload-skin', filePath)
+  uploadSkin: (filePath) => ipcRenderer.invoke('upload-skin', filePath),
+  repairMods: () => ipcRenderer.invoke('repair-mods')
 });

@@ -32,7 +32,8 @@
       "node_modules/**",
       "resource-packs.js",
       "resourcepacks-pack/**",
-      "emotes-pack/**"
+      "emotes-pack/**",
+      "fonts/**"
     ],
     "win": {
       "target": [
