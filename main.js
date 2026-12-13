@@ -66,7 +66,8 @@ const REQUIRED_MODS = [
   // 3.4.35 (06/12) : le titre central accepte un sous-titre sur plusieurs lignes (regles de la zone Odal).
   // 3.4.36 (06/12) : onglet Achat/vente : iles du domaine x sur 4 et ce que demande la suivante (niveau d'ile, membres).
   // 3.4.37 retiree le soir meme (Loky : « non ca va pas, reviens comme avant ») : retour a 3.4.36.
-  { name: 'islandfactionsgui-3.4.36.jar', sha256: 'd633f8c90af80cd86bda188337511d1e86de75a370c99baf977c826d58288357' },
+  // 3.4.37 (09/12, nouvelle) : boite de dialogue des PNJ en police Norse, reponses aussi au pave numerique ; polices Norse avec repli sur la police du jeu.
+  { name: 'islandfactionsgui-3.4.37.jar', sha256: '7e6e0078885db8c32f94734258b84b9c4971fefac39df32b635df259ccaa2149' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   // 2.13.17 (03/12) : refonte de l'interface Compagnon (bandeau, onglets horizontaux a icones du jeu, grandes cartes), retour : sauvegardes/avant-restyle-20261202.
