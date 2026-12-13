@@ -48,11 +48,11 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(13,15,18,0.55) 0%, rgba(18,21,26,0.72) 45%, rgba(6,7,9,0.92) 100%),
+        linear-gradient(180deg, rgba(13,15,18,0.28) 0%, rgba(18,21,26,0.42) 50%, rgba(6,7,9,0.82) 100%),
         url('background.png');
       background-size: cover;
-      background-position: center;
-      filter: saturate(0.85);
+      background-position: center 35%;
+      filter: saturate(0.9) brightness(0.92);
     }
 
     /* Barre de titre : la barre de navigation du site */
@@ -289,6 +289,17 @@
       position: relative;
       min-width: 0;
     }
+    /* Ombre douce derrière le formulaire : le texte reste lisible sans cacher l'image */
+    #main-panel::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 620px; height: 100%;
+      background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(13,15,18,0.82) 0%, rgba(13,15,18,0.55) 55%, transparent 100%);
+      pointer-events: none;
+    }
+    #main-panel > * { position: relative; }
     .server-name {
       font-family: var(--font-brand);
       font-size: clamp(48px, 5vw, 64px);
