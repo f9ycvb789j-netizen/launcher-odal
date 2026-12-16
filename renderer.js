@@ -24,6 +24,9 @@ const updateGateRetry = $('update-gate-retry');
 const updateGateClose = $('update-gate-close');
 
 const SITE_URL = 'https://odalmc.fr';
+// Réseaux d'Odal : à remplacer par les adresses des comptes dès qu'elles existent.
+const SOCIAL_X_URL = 'https://x.com';
+const SOCIAL_INSTAGRAM_URL = 'https://www.instagram.com';
 const RAM_RECOMMENDED = 6;
 const STEP_TOTAL = 4;
 
@@ -475,6 +478,8 @@ $('btn-forgot').addEventListener('click', () => window.launcher.openUrl(`${SITE_
 $('btn-min').addEventListener('click', () => window.launcher.minimize());
 $('btn-close').addEventListener('click', () => window.launcher.close());
 $('btn-social-site').addEventListener('click', () => window.launcher.openUrl(SITE_URL));
+$('btn-social-x').addEventListener('click', () => window.launcher.openUrl(SOCIAL_X_URL));
+$('btn-social-instagram').addEventListener('click', () => window.launcher.openUrl(SOCIAL_INSTAGRAM_URL));
 $('btn-social-discord').addEventListener('click', () => window.launcher.openUrl(`${SITE_URL}/?page=discord`));
 $('btn-all-news').addEventListener('click', () => window.launcher.openUrl(`${SITE_URL}/?page=actualites`));
 
