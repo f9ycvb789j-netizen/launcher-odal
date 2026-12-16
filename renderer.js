@@ -32,7 +32,7 @@ const STEP_TOTAL = 4;
 
 let isLoggedIn = false;
 let currentGrade = '';
-let currentGradeIsTitle = false;
+let currentTitle = '';
 let currentView = 'login'; // 'login' | 'register'
 let showAddAccountForm = true;
 let gameRunning = false;
@@ -107,10 +107,13 @@ function onLoginSuccess(username, grade, badge, titre) {
   // Un vrai grade (LuckPerms : VIP, Modo, Fondateur...) s'affiche seul, en or. Sans grade, le
   // titre de progression (Pirate, Explorateur...) s'affiche comme « Titre », pas comme un grade.
   if (badge === undefined && titre === undefined) { badge = grade || null; titre = null; }
-  currentGrade = badge || (titre ? `Titre · ${titre}` : 'Membre');
-  currentGradeIsTitle = !badge;
+  // Les deux lignes : le grade (s'il existe) puis le titre, toujours.
+  currentGrade = badge || '';
+  currentTitle = titre ? `Titre · ${titre}` : '';
   $('grade-display').textContent = currentGrade;
-  $('grade-display').classList.toggle('is-title', currentGradeIsTitle);
+  $('grade-display').classList.toggle('hidden', !currentGrade);
+  $('title-display').textContent = currentTitle;
+  $('title-display').classList.toggle('hidden', !currentTitle);
   refreshSkinEverywhere(username);
   isLoggedIn = true;
   showAddAccountForm = false;
@@ -266,7 +269,9 @@ function openSettings(tab) {
     const name = usernameDisplay.textContent;
     $('settings-username').textContent = name || 'Non connecté';
     $('settings-grade').textContent = name ? currentGrade : '';
-    $('settings-grade').classList.toggle('is-title', !!name && currentGradeIsTitle);
+    $('settings-grade').classList.toggle('hidden', !name || !currentGrade);
+    $('settings-title').textContent = name ? currentTitle : '';
+    $('settings-title').classList.toggle('hidden', !name || !currentTitle);
     $('btn-change-skin').disabled = !name;
     $('btn-site-profile').disabled = !name;
     $('skin-upload-status').textContent = name ? '' : 'Connecte-toi pour gérer ton skin.';
