@@ -32,6 +32,7 @@ const STEP_TOTAL = 4;
 
 let isLoggedIn = false;
 let currentGrade = '';
+let currentGradeIsTitle = false;
 let currentView = 'login'; // 'login' | 'register'
 let showAddAccountForm = true;
 let gameRunning = false;
@@ -101,10 +102,15 @@ document.querySelectorAll('.login-input').forEach((input) => {
 
 // ---------------------------------------------------------------- Comptes
 
-function onLoginSuccess(username, grade) {
+function onLoginSuccess(username, grade, badge, titre) {
   usernameDisplay.textContent = username;
-  currentGrade = grade || 'Membre';
+  // Un vrai grade (LuckPerms : VIP, Modo, Fondateur...) s'affiche seul, en or. Sans grade, le
+  // titre de progression (Pirate, Explorateur...) s'affiche comme « Titre », pas comme un grade.
+  if (badge === undefined && titre === undefined) { badge = grade || null; titre = null; }
+  currentGrade = badge || (titre ? `Titre · ${titre}` : 'Membre');
+  currentGradeIsTitle = !badge;
   $('grade-display').textContent = currentGrade;
+  $('grade-display').classList.toggle('is-title', currentGradeIsTitle);
   refreshSkinEverywhere(username);
   isLoggedIn = true;
   showAddAccountForm = false;
@@ -182,7 +188,7 @@ async function loginWithAccount(username) {
       setStatus(result.error || 'Erreur de connexion', 'error');
       return;
     }
-    onLoginSuccess(result.username, result.grade);
+    onLoginSuccess(result.username, result.grade, result.badge, result.titre);
     setStatus('');
   } finally {
     btnJoin.disabled = gameRunning;
@@ -260,6 +266,7 @@ function openSettings(tab) {
     const name = usernameDisplay.textContent;
     $('settings-username').textContent = name || 'Non connecté';
     $('settings-grade').textContent = name ? currentGrade : '';
+    $('settings-grade').classList.toggle('is-title', !!name && currentGradeIsTitle);
     $('btn-change-skin').disabled = !name;
     $('btn-site-profile').disabled = !name;
     $('skin-upload-status').textContent = name ? '' : 'Connecte-toi pour gérer ton skin.';
@@ -426,7 +433,7 @@ btnJoin.addEventListener('click', async () => {
       return;
     }
     await window.launcher.saveCredentials(mc_username, password);
-    onLoginSuccess(result.username, result.grade);
+    onLoginSuccess(result.username, result.grade, result.badge, result.titre);
   } else {
     const username = $('input-username').value.trim();
     const password = $('input-password').value;
@@ -444,7 +451,7 @@ btnJoin.addEventListener('click', async () => {
       return;
     }
     if (rememberMe.checked) await window.launcher.saveCredentials(username, password);
-    onLoginSuccess(result.username, result.grade);
+    onLoginSuccess(result.username, result.grade, result.badge, result.titre);
   }
 
   await lancerJeu();
@@ -625,7 +632,7 @@ window.launcher.on('game-closed', () => {
     setStatus(`Connexion automatique de ${last.username}…`);
     const result = await window.launcher.loginWithSavedAccount(last.username);
     if (result.success) {
-      onLoginSuccess(result.username, result.grade);
+      onLoginSuccess(result.username, result.grade, result.badge, result.titre);
       setStatus('');
     } else {
       showAddAccountForm = true;

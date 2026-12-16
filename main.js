@@ -441,7 +441,7 @@ ipcMain.handle('login-with-saved-account', async (event, username) => {
     if (result.error) return { success: false, error: result.error };
     currentUser = { username: result.username, token: result.token };
     setLastAccount(result.username);
-    return { success: true, username: result.username, grade: result.grade };
+    return { success: true, username: result.username, grade: result.grade, badge: result.badge ?? null, titre: result.titre ?? null };
   } catch (err) {
     logToFile('site', err);
     return { success: false, error: 'Impossible de contacter le serveur Odal : ' + raisonReseau(err) };
@@ -483,7 +483,7 @@ ipcMain.handle('login-site', async (event, username, password) => {
     const result = await httpsPost(`https://${SITE_API}/api/launcher_auth.php`, { username, password });
     if (result.error) return { success: false, error: result.error };
     currentUser = { username: result.username, token: result.token };
-    return { success: true, username: result.username, grade: result.grade };
+    return { success: true, username: result.username, grade: result.grade, badge: result.badge ?? null, titre: result.titre ?? null };
   } catch (err) {
     logToFile('site', err);
     return { success: false, error: 'Impossible de contacter le serveur Odal : ' + raisonReseau(err) };
@@ -499,7 +499,7 @@ ipcMain.handle('register-site', async (event, mc_username, email, password) => {
     if (session.error) return { success: false, error: 'Compte créé, mais session de jeu impossible : ' + session.error };
 
     currentUser = { username: result.mc_username, token: session.token };
-    return { success: true, username: result.mc_username, grade: session.grade };
+    return { success: true, username: result.mc_username, grade: session.grade, badge: session.badge ?? null, titre: session.titre ?? null };
   } catch (err) {
     logToFile('site', err);
     return { success: false, error: 'Impossible de contacter le serveur Odal : ' + raisonReseau(err) };
