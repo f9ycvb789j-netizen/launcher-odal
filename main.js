@@ -82,7 +82,11 @@ const REQUIRED_MODS = [
   // 3.4.52 (18/12) : le Guide cite aussi la Carte d'Odal pour acheter une ile a son emplacement (clips choix/apresprime refaits).
   // 3.4.53 (18/12) : Floki dit pourquoi le coeur compte (conquete si frappe, a proteger, deplacable pour le cacher) (38 clips).
   // 3.4.54 (18/12) : « jeune Viking » a la place du nom du joueur dans les repliques (9 clips du Guide refaits, enregistrables par Loky).
-  { name: 'islandfactionsgui-3.4.54.jar', sha256: '468675b780049b7a747ade7c73850e4ae749bd41cf475e19e50a0021bc1d6ec5' },
+  // 3.4.55 (18/12) : prononciation des mots anglais/nordiques dans la voix (claim, spawn, island, Huginn, Basic) ; 9 clips refaits.
+  // 3.4.56 (18/12) : Floki parle avec ElevenLabs v3 (voix Callum, 17 clips) ; les autres PNJ restent en edge-tts.
+  // 3.4.57 (18/12) : le Guide parle avec ElevenLabs v3 (voix Harry, 16 clips).
+  // 3.4.58 (18/12) : Intendant (Bill) et Boutique (Lily) en ElevenLabs v3 : les 38 clips du tutoriel sont en ElevenLabs.
+  { name: 'islandfactionsgui-3.4.58.jar', sha256: '56731015a9c16bf70773fb0f8e6eae7097582849153a574e2ff2c971f5fdde6e' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   // 2.13.17 (03/12) : refonte de l'interface Compagnon (bandeau, onglets horizontaux a icones du jeu, grandes cartes), retour : sauvegardes/avant-restyle-20261202.
