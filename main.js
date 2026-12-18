@@ -67,11 +67,29 @@ const REQUIRED_MODS = [
   // 3.4.36 (06/12) : onglet Achat/vente : iles du domaine x sur 4 et ce que demande la suivante (niveau d'ile, membres).
   // 3.4.37 retiree le soir meme (Loky : « non ca va pas, reviens comme avant ») : retour a 3.4.36.
   // 3.4.37 (09/12, nouvelle) : boite de dialogue des PNJ en police Norse, reponses aussi au pave numerique ; polices Norse avec repli sur la police du jeu.
-  { name: 'islandfactionsgui-3.4.37.jar', sha256: '7e6e0078885db8c32f94734258b84b9c4971fefac39df32b635df259ccaa2149' },
+  // 3.4.38 (17/12) : le tableau des quetes journalieres dessine par le mod (une epreuve a la fois, Choisir / Abandonner).
+  // 3.4.39 (17/12) : portraits des quetes (modeles du serveur), pieces et cles en images, clic sur le Crieur sans bulle.
+  // 3.4.42 (17/12) : dialogue des PNJ : seul le nom reste en Norse, le texte et les reponses en police du jeu.
+  // 3.4.43 (17/12) : voix des PNJ du tutoriel (34 clips Ogg, edge-tts), jouees par le plugin a l'endroit du PNJ.
+  // 3.4.44 (17/12 soir) : Floki parle a l'oral : 13 repliques courtes regenerees (33 clips), plus de boite de dialogue pour lui.
+  // 3.4.45 (17/12 soir) : scene du coeur refaite (Floki : la pierre, son projet, « clique dessus »), voix de Floki sans grave artificiel (32 clips).
+  // 3.4.46 (17/12 soir) : Floki explique le chantier Resilience a l'ouverture du coeur (deux repliques, 33 clips).
+  // 3.4.47 (18/12) : tuto : cadre dore pulsant autour du chantier, fleche « A apporter » sur la ressource.
+  // 3.4.48 (18/12) : halte drakkar : Floki annonce les 6 % et les Jetons, envoie a la Boutique batisseur (35 clips).
+  // 3.4.49 (18/12) : Floki part vers la pierre sur « Viens, suis-moi » (replique separee) ; drakkar : « tape /island » (36 clips).
+  // 3.4.50 (18/12) : retour au spawn : la Boutique d'abord (Huginn gratuit, cadres dores), puis le Guide ; clip heraut_choix refait.
+  // 3.4.51 (18/12) : la Boutique presente Huginn apres l'adoption (conversation BoutiqueHuginn, voix Denise) ; le Guide ne parle plus de Huginn (37 clips).
+  // 3.4.52 (18/12) : le Guide cite aussi la Carte d'Odal pour acheter une ile a son emplacement (clips choix/apresprime refaits).
+  // 3.4.53 (18/12) : Floki dit pourquoi le coeur compte (conquete si frappe, a proteger, deplacable pour le cacher) (38 clips).
+  // 3.4.54 (18/12) : « jeune Viking » a la place du nom du joueur dans les repliques (9 clips du Guide refaits, enregistrables par Loky).
+  { name: 'islandfactionsgui-3.4.54.jar', sha256: '468675b780049b7a747ade7c73850e4ae749bd41cf475e19e50a0021bc1d6ec5' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   // 2.13.17 (03/12) : refonte de l'interface Compagnon (bandeau, onglets horizontaux a icones du jeu, grandes cartes), retour : sauvegardes/avant-restyle-20261202.
-  { name: 'odalcompanion-2.13.17.jar', sha256: '6a7f082b1cea1433d427472370fbd60da66af6576e3032da789ce9b0184758a0' },
+  // 2.14.0 (17/12) : boite de dialogue de Huginn (clic droit sur le corbeau : questions proposees selon la situation du joueur + champ libre ; paquets 11/12), polices Norse avec repli sur la police du jeu.
+  // 2.14.1 : corps du dialogue dans la police du jeu, seul le nom « Huginn » reste en Norse.
+  // 2.14.2 : champ de saisie maison (l'EditBox ne prenait pas le clavier) ; les propositions ont une reponse pre-ecrite cote plugin (1.7.1), l'IA ne parle que pour une question libre.
+  { name: 'odalcompanion-2.14.2.jar', sha256: 'b2d01ae9d1eb33e2a13e4440668e5041de180ae292a1d8fbe721b5cf4c9e6e20' },
   // Carte d'Odal : la Dynmap en jeu, minimap, reperes et claims a la souris. Remplace Xaero ;
   // epinglee comme les autres mods maison, le plugin IslandFactions parle son protocole.
   // 2.7.13 (06/12) : la zone Odal ou l'on se tient sous les coordonnees de la minimap.
