@@ -86,7 +86,13 @@ const REQUIRED_MODS = [
   // 3.4.56 (18/12) : Floki parle avec ElevenLabs v3 (voix Callum, 17 clips) ; les autres PNJ restent en edge-tts.
   // 3.4.57 (18/12) : le Guide parle avec ElevenLabs v3 (voix Harry, 16 clips).
   // 3.4.58 (18/12) : Intendant (Bill) et Boutique (Lily) en ElevenLabs v3 : les 38 clips du tutoriel sont en ElevenLabs.
-  { name: 'islandfactionsgui-3.4.58.jar', sha256: '56731015a9c16bf70773fb0f8e6eae7097582849153a574e2ff2c971f5fdde6e' },
+  // 3.4.59 (19/12) : le Guide accueille en une seule replique (objectif du tuto : de quoi acheter sa premiere ile) ; 36 clips.
+  // 3.4.60 (19/12) : le Guide verse la cagnotte des le retour (texte direct), puis « libre a toi : rejoindre une ile ou creer la tienne ».
+  // 3.4.61 (19/12) : ecran des quetes : recompense par quete (argent + cle ou Tickets de la roue, « × n »), bouton Reclamer pres du Crieur.
+  // 3.4.62 (19/12) : Guide : « cagnotte versee, tape /money », et le choix de l'ile cite iles volantes, volcans, classiques (voix Harry refaites).
+  // 3.4.63 (19/12) : apres l'achat d'une ile (carte ou marche), la feuille s'ouvre et la fleche designe le bouton TP de la nouvelle terre.
+  // 3.4.64 (19/12) : l'Intendant parle avec la voix Adam (ElevenLabs) a la place de Bill.
+  { name: 'islandfactionsgui-3.4.64.jar', sha256: 'fe91d67e9baea95836599cf2837592cb48802a843597cc03dde1f23978f0e997' },
   // Compagnons d'Odal 2.0.0 : menu compagnon et cosmetiques (plugin Paper OdalCompanion en face).
   // 2.13.4 (17/11 soir) : six bannieres de categorie refaites (boutique festive, aspect Minecraft).
   // 2.13.17 (03/12) : refonte de l'interface Compagnon (bandeau, onglets horizontaux a icones du jeu, grandes cartes), retour : sauvegardes/avant-restyle-20261202.
