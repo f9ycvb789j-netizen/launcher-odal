@@ -84,10 +84,11 @@ function resetProgress() {
 
 // ---------------------------------------------------------------- Erreurs de formulaire
 
-function showFormError(view, message, fieldIds) {
+function showFormError(view, message, fieldIds, info) {
   const box = $(view === 'register' ? 'register-error' : 'login-error');
   box.textContent = message || '';
   box.classList.toggle('visible', !!message);
+  box.classList.toggle('info', !!info);   // doré = consigne (compte créé, e-mail à confirmer), pas une erreur
   document.querySelectorAll('.login-input').forEach((i) => i.classList.remove('invalid'));
   (fieldIds || []).forEach((id) => { const el = $(id); if (el) el.classList.add('invalid'); });
   if (fieldIds && fieldIds.length) { const first = $(fieldIds[0]); if (first) first.focus(); }
@@ -96,6 +97,19 @@ function clearFormErrors() {
   showFormError('login', '');
   showFormError('register', '');
 }
+// Les règles du mot de passe, cochées en direct : les mêmes que api/register.php du site.
+const REGLES_MDP = [
+  ['reg-rule-len', (p) => p.length >= 8],
+  ['reg-rule-upper', (p) => /[A-Z]/.test(p)],
+  ['reg-rule-digit', (p) => /[0-9]/.test(p)],
+  ['reg-rule-special', (p) => /[^A-Za-z0-9]/.test(p)],
+];
+function mdpValide(p) { return REGLES_MDP.every(([, ok]) => ok(p)); }
+function majReglesMdp() {
+  const p = $('reg-password').value;
+  REGLES_MDP.forEach(([id, ok]) => { const el = $(id); if (el) el.classList.toggle('ok', ok(p)); });
+}
+$('reg-password').addEventListener('input', majReglesMdp);
 document.querySelectorAll('.login-input').forEach((input) => {
   input.addEventListener('input', () => input.classList.remove('invalid'));
 });
@@ -424,7 +438,7 @@ btnJoin.addEventListener('click', async () => {
     }
     if (!/^[A-Za-z0-9_]{3,16}$/.test(mc_username)) { showFormError('register', 'Le pseudo fait 3 à 16 caractères : lettres, chiffres et _ seulement.', ['reg-username']); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showFormError('register', "Cette adresse e-mail n'a pas l'air valide.", ['reg-email']); return; }
-    if (password.length < 6) { showFormError('register', 'Mot de passe : 6 caractères minimum.', ['reg-password']); return; }
+    if (!mdpValide(password)) { showFormError('register', 'Mot de passe : 8 caractères minimum, avec une majuscule, un chiffre et un caractère spécial (!@#$…).', ['reg-password']); return; }
     if (password !== confirm) { showFormError('register', 'Les deux mots de passe ne correspondent pas.', ['reg-confirm']); return; }
 
     clearFormErrors();
@@ -432,6 +446,15 @@ btnJoin.addEventListener('click', async () => {
     setStatus('Création du compte…');
     const result = await window.launcher.registerSite(mc_username, email, password);
     if (!result.success) {
+      if (result.created) {
+        // Compte créé, e-mail à confirmer avant de jouer : on bascule sur la connexion, pseudo prérempli.
+        switchAuth('login');
+        $('input-username').value = mc_username;
+        showFormError('login', result.error, null, true);
+        btnJoin.disabled = false;
+        setStatus('');
+        return;
+      }
       showFormError('register', result.error || "L'inscription a échoué.");
       btnJoin.disabled = false;
       setStatus('');

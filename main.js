@@ -524,7 +524,14 @@ ipcMain.handle('register-site', async (event, mc_username, email, password) => {
     if (result.error) return { success: false, error: result.error };
 
     const session = await httpsPost(`https://${SITE_API}/api/launcher_auth.php`, { username: mc_username, password });
-    if (session.error) return { success: false, error: 'Compte créé, mais session de jeu impossible : ' + session.error };
+    if (session.error) {
+      // E-mail à confirmer avant de jouer (obligatoire depuis le 19/12/2026) : une consigne, pas une panne.
+      if (/non v[ée]rifi/i.test(session.error)) {
+        return { success: false, created: true, error: 'Compte créé ! Un e-mail de confirmation vient de partir à ' + email
+          + ' (regarde aussi les spams). Clique le lien qu\'il contient, puis connecte-toi ici avec ton pseudo.' };
+      }
+      return { success: false, error: 'Compte créé, mais session de jeu impossible : ' + session.error };
+    }
 
     currentUser = { username: result.mc_username, token: session.token };
     return { success: true, username: result.mc_username, grade: session.grade, badge: session.badge ?? null, titre: session.titre ?? null };

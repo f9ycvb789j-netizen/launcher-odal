@@ -526,6 +526,12 @@
       text-align: left;
     }
     .form-error.visible { display: block; }
+    .form-error.info { border-left-color: var(--gold); background: rgba(60,45,20,0.85); color: #f5d9a0; }
+    /* Les regles du mot de passe a l'inscription : les memes que le site (api/register.php). */
+    .pw-rules { width: 100%; display: flex; flex-direction: column; gap: 3px; padding: 2px 4px 0; font-family: var(--font-ui); font-size: 13px; color: rgba(236,226,207,0.55); text-align: left; }
+    .pw-rules .rule::before { content: '\2022\00a0\00a0'; }
+    .pw-rules .rule.ok { color: #8fd48a; }
+    .pw-rules .rule.ok::before { content: '\2713\00a0\00a0'; }
     .password-field { position: relative; width: 100%; }
     .password-field .login-input { padding-right: 40px; }
     .toggle-pw {
@@ -891,11 +897,17 @@
           </div>
         </div>
         <div id="register-view" class="auth-view hidden">
-          <input class="login-input" id="reg-username" type="text" placeholder="Pseudo Minecraft (3 à 16 caractères)" maxlength="16" autocomplete="off" spellcheck="false">
+          <input class="login-input" id="reg-username" type="text" placeholder="Pseudo Minecraft (3 à 16 caractères : lettres, chiffres, _)" maxlength="16" autocomplete="off" spellcheck="false">
           <input class="login-input" id="reg-email" type="email" placeholder="Adresse e-mail" autocomplete="email" spellcheck="false">
           <div class="password-field">
-            <input class="login-input" id="reg-password" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="new-password">
+            <input class="login-input" id="reg-password" type="password" placeholder="Mot de passe" autocomplete="new-password">
             <button type="button" class="toggle-pw" data-target="reg-password" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="pw-rules" id="reg-rules">
+            <div class="rule" id="reg-rule-len">8 caractères minimum</div>
+            <div class="rule" id="reg-rule-upper">Une lettre majuscule</div>
+            <div class="rule" id="reg-rule-digit">Un chiffre</div>
+            <div class="rule" id="reg-rule-special">Un caractère spécial (!@#$…)</div>
           </div>
           <div class="password-field">
             <input class="login-input" id="reg-confirm" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password">
