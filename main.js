@@ -99,7 +99,13 @@ const REQUIRED_MODS = [
   // 2.14.0 (17/12) : boite de dialogue de Huginn (clic droit sur le corbeau : questions proposees selon la situation du joueur + champ libre ; paquets 11/12), polices Norse avec repli sur la police du jeu.
   // 2.14.1 : corps du dialogue dans la police du jeu, seul le nom « Huginn » reste en Norse.
   // 2.14.2 : champ de saisie maison (l'EditBox ne prenait pas le clavier) ; les propositions ont une reponse pre-ecrite cote plugin (1.7.1), l'IA ne parle que pour une question libre.
-  { name: 'odalcompanion-2.14.2.jar', sha256: 'b2d01ae9d1eb33e2a13e4440668e5041de180ae292a1d8fbe721b5cf4c9e6e20' },
+  // 2.15.0 (24/12) : onglet Caisses (lootbox en Eclats, coffres W6 a poser ; x1 et lot de 5 remise), catalogue paquet 7 etendu (plugin 1.7.12).
+  // 2.15.1 (24/12) : l'icone des caisses = le coffre W6 (item_model odal:caisse_*), plugin 1.7.13.
+  // 2.15.2 (24/12) : onglet Montures = corne d'appel (les montures sortent par l'objet, plugin 1.7.15).
+  // 2.15.3 (24/12) : onglet Montures sans « Mes montures » (une grille, possedees = corne d'appel).
+  // 2.15.4 (24/12) : montures = objet d'appel achete a chaque fois (icone de la monture), plugin 1.7.17.
+  // 2.15.5 (24/12) : objet d'appel des montures rendu en 3D (rendu special odalcompanion:monture) ; roue Emotecraft : une emote retiree par la synchro revient quand elle est possedee.
+  { name: 'odalcompanion-2.15.5.jar', sha256: 'c997c4beea89643a4d63d2912ed3afedbff6396a14fe6b417d70a1894af3e873' },
   // Carte d'Odal : la Dynmap en jeu, minimap, reperes et claims a la souris. Remplace Xaero ;
   // epinglee comme les autres mods maison, le plugin IslandFactions parle son protocole.
   // 2.7.13 (06/12) : la zone Odal ou l'on se tient sous les coordonnees de la minimap.
